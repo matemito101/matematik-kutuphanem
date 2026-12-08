@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="temaRenk" content="#0b1a19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
+<link rel="apple-touch-icon" href="./icon-192.png?v=4">
+<title>Matemito 101 · Kütüphane</title>
+<script>
+(()=>{try{const t=localStorage.getItem('mk-tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;const m=document.getElementById('temaRenk');if(m)m.content=t==='dark'?'#0b1120':'#f8fafc';}catch{}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f8fafc;
+  --header-bg:rgba(248,250,252,.94);
+  --surface:#ffffff;
+  --surface-hover:rgba(248,250,252,.7);
+  --surface-subtle:#f1f5f9;
+  --surface-body:#fafbfc;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#0f172a;
+  --text-muted:#64748b;
+  --placeholder:#94a3b8;
+  --accent:#2563eb;
+  --accent-soft:#eff6ff;
+  --accent-border:#bfdbfe;
+  --accent-text:#1d4ed8;
+  --accent-hover:#dbeafe;
+  --board:#0f766e;
+  --board-hover:#0d655e;
+  --yt:#d4a246;
+  --yt-hover:#c18f35;
+  --yt-text:#081413;
+  --ok:#15803d;
+  --ok-soft:#f0fdf4;
+  --ok-border:#86efac;
+  --ok-hover:#dcfce7;
+  --danger:#b91c1c;
+  --danger-soft:#fef2f2;
+  --danger-border:#fecaca;
+  --pill-active-bg:#0f172a;
+  --pill-active-text:#ffffff;
+  --toast-bg:#0f172a;
+  --toast-text:#ffffff;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 6px 18px rgba(15,23,42,.07);
+  --radius:12px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1120;
+  --header-bg:rgba(11,17,32,.92);
+  --surface:#131c2e;
+  --surface-hover:#19243a;
+  --surface-subtle:#1e293b;
+  --surface-body:#0f172a;
+  --border:#243247;
+  --border-strong:#334663;
+  --text:#f1f5f9;
+  --text-muted:#94a3b8;
+  --placeholder:#64748b;
+  --accent:#60a5fa;
+  --accent-soft:rgba(59,130,246,.16);
+  --accent-border:rgba(96,165,250,.38);
+  --accent-text:#93c5fd;
+  --accent-hover:rgba(59,130,246,.26);
+  --board:#0d9488;
+  --board-hover:#0f766e;
+  --yt:#e3b559;
+  --yt-hover:#d4a246;
+  --yt-text:#081413;
+  --ok:#4ade80;
+  --ok-soft:rgba(34,197,94,.14);
+  --ok-border:rgba(74,222,128,.35);
+  --ok-hover:rgba(34,197,94,.24);
+  --danger:#f87171;
+  --danger-soft:rgba(239,68,68,.14);
+  --danger-border:rgba(248,113,113,.35);
+  --pill-active-bg:#f1f5f9;
+  --pill-active-text:#0f172a;
+  --toast-bg:#f1f5f9;
+  --toast-text:#0f172a;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 8px 24px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0;overscroll-behavior-y:contain}
+body{
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.ico{
+  width:15px;height:15px;flex:none;display:inline-block;
+  stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.ico-sm{width:13px;height:13px}
+
+/* ---------- kurulum şeridi ---------- */
+.kur-serit{
+  background:linear-gradient(90deg,#091615,#12302d);
+  color:#f8fafc;padding:.55rem 1rem;
+  display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;
+  font-size:.83rem;border-bottom:1px solid rgba(244,199,98,.22);
+}
+.kur-serit button{
+  height:30px;padding:0 .85rem;border-radius:999px;border:0;
+  background:#d4a246;color:#081413;font-weight:700;font-size:.8rem;
+}
+.kur-serit button:hover{background:#e3b559}
+.kur-kapat{
+  background:transparent !important;color:rgba(248,250,252,.78) !important;
+  padding:0 .4rem !important;font-size:1rem !important;
+}
+
+/* ---------- üst çubuk ---------- */
+header{
+  position:sticky;top:0;z-index:10;
+  background:var(--header-bg);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding-top:env(safe-area-inset-top);
+}
+.ust-ic{
+  max-width:1480px;margin:0 auto;padding:.8rem 1.25rem .7rem;
+  display:flex;flex-direction:column;gap:.65rem;
+}
+.ust-satir{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.marka{display:flex;align-items:center;gap:.65rem;margin-right:auto;min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:10px;flex:none;overflow:hidden;
+  background:#081413;border:1px solid rgba(244,199,98,.28);
+  display:grid;place-items:center;
+  box-shadow:0 3px 10px rgba(7,19,18,.28);
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.marka-metin h1{font-size:1.1rem;font-weight:750;letter-spacing:-.015em;margin:0;line-height:1.2}
+.marka-alt{font-size:.75rem;color:var(--text-muted);margin-top:1px}
+
+.sag-araclar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ara-kutu{
+  position:relative;display:flex;align-items:center;
+  min-width:230px;flex:1 1 230px;
+}
+.ara-kutu .ara-ico{position:absolute;left:.75rem;color:var(--text-muted);pointer-events:none}
+.ara-kutu input{
+  width:100%;height:36px;padding:0 2.6rem 0 2.2rem;
+  border:1px solid var(--border-strong);border-radius:9px;
+  background:var(--surface);font-size:.88rem;box-shadow:var(--shadow-sm);
+}
+.ara-kutu input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12);outline:none}
+.ara-kutu input::placeholder{color:var(--placeholder)}
+.ara-kisayol{
+  position:absolute;right:.6rem;font-size:.7rem;font-weight:600;
+  color:var(--text-muted);background:var(--surface-subtle);
+  border:1px solid var(--border);border-radius:5px;padding:1px 6px;pointer-events:none;
+}
+.ara-temizle{
+  position:absolute;right:.45rem;width:22px;height:22px;
+  border:0;border-radius:6px;background:var(--surface-subtle);
+  color:var(--text-muted);display:none;place-items:center;padding:0;
+}
+.ara-temizle.gorunur{display:grid}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.38rem;
+  height:32px;padding:0 .72rem;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font-size:.82rem;font-weight:500;text-decoration:none;white-space:nowrap;
+  transition:border-color .15s,background-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--border-strong);background:var(--surface-subtle)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-lg{height:36px;padding:0 .8rem;border-radius:9px;font-size:.84rem}
+.btn-ikon{width:36px;padding:0}
+.btn-birincil{background:var(--board);border-color:var(--board);color:#fff;font-weight:600}
+.btn-birincil:hover{background:var(--board-hover);border-color:var(--board-hover);color:#fff}
+.btn-yt{background:var(--yt);border-color:var(--yt);color:var(--yt-text);font-weight:700}
+.btn-yt:hover{background:var(--yt-hover);border-color:var(--yt-hover);color:var(--yt-text)}
+.btn-vurgu{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);font-weight:600}
+.btn-vurgu:hover{background:var(--accent-hover);border-color:var(--accent)}
+.btn-tehlike{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger);font-weight:600}
+.btn-isaret[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok-border);color:var(--ok);font-weight:600}
+.btn-isaret[aria-pressed=true]:hover{background:var(--ok-hover)}
+
+/* ---------- süzgeç şeritleri ---------- */
+.sekme-serit{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.sekme{
+  display:inline-flex;align-items:center;gap:.4rem;
+  height:30px;padding:0 .72rem;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);
+  font-size:.81rem;font-weight:500;color:var(--text);transition:all .14s;
+}
+.sekme:hover{border-color:var(--border-strong);background:var(--surface-subtle)}
+.sekme[aria-pressed=true]{background:var(--pill-active-bg);border-color:var(--pill-active-bg);color:var(--pill-active-text)}
+.sekme .sayi{
+  font-size:.72rem;font-weight:600;padding:0 6px;border-radius:999px;
+  background:var(--surface-subtle);color:var(--text-muted);line-height:1.45;
+}
+.sekme[aria-pressed=true] .sayi{background:rgba(255,255,255,.18);color:var(--pill-active-text)}
+[data-theme="dark"] .sekme[aria-pressed=true] .sayi{background:rgba(15,23,42,.15);color:#0f172a}
+.sekme .nokta{width:7px;height:7px;border-radius:999px;background:var(--renk,#94a3b8);flex:none}
+[data-theme="dark"] .paket::before,[data-theme="dark"] .sekme .nokta{background:color-mix(in srgb,var(--renk,#94a3b8) 80%,#ffffff)}
+.sekme[aria-pressed=true] .nokta{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+[data-theme="dark"] .sekme[aria-pressed=true] .nokta{box-shadow:0 0 0 1.5px rgba(15,23,42,.6)}
+
+.alt-serit{
+  display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;
+  padding:.45rem .65rem;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.alt-etiket{font-size:.76rem;font-weight:600;color:var(--text-muted);margin-right:.2rem}
+
+.arac-serit{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-top:.1rem}
+.arac-grup{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.secim-kutu{
+  height:30px;padding:0 .6rem;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);
+  font-size:.81rem;font-weight:500;color:var(--text);
+}
+.hap{
+  display:inline-flex;align-items:center;gap:.35rem;
+  height:30px;padding:0 .68rem;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);
+  font-size:.8rem;font-weight:500;color:var(--text-muted);
+}
+.hap:hover{border-color:var(--border-strong);color:var(--text)}
+.hap[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);font-weight:600}
+.temizle-btn{
+  height:30px;padding:0 .6rem;border:0;border-radius:8px;
+  background:transparent;color:var(--accent);font-size:.8rem;font-weight:600;
+}
+.temizle-btn:hover{background:var(--accent-soft)}
+.sag-ozet{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.sayac{font-size:.8rem;color:var(--text-muted);font-weight:500}
+
+/* ---------- ana içerik ve kartlar ---------- */
+main{max-width:1480px;margin:0 auto;padding:1.1rem 1.25rem 3.5rem}
+.izgara{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));align-items:start}
+
+.paket{
+  position:relative;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:border-color .15s,box-shadow .15s;
+}
+.paket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--renk,#94a3b8)}
+.paket:hover,.paket.acik{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+
+.paket-bas{
+  width:100%;text-align:left;background:transparent;border:0;
+  padding:.85rem .95rem .85rem 1.15rem;
+  display:flex;flex-direction:column;gap:.42rem;
+}
+.paket-bas:hover{background:var(--surface-hover)}
+.paket-ust{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.rozet{
+  display:inline-flex;align-items:center;gap:.28rem;
+  font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:6px;
+  background:color-mix(in srgb,var(--renk,#64748b) 12%,#fff);
+  color:var(--renk,#475569);
+}
+[data-theme="dark"] .rozet{
+  background:color-mix(in srgb,var(--renk,#94a3b8) 22%,#0f172a);
+  color:color-mix(in srgb,var(--renk,#94a3b8) 58%,#ffffff);
+}
+.meta-tur{font-size:.76rem;color:var(--text-muted);font-weight:500}
+.durum-sag{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem}
+.durum-rozet{
+  font-size:.71rem;font-weight:600;padding:2px 7px;border-radius:999px;
+  background:var(--surface-subtle);color:var(--text-muted);
+}
+.durum-rozet.tamam{background:var(--ok-soft);color:var(--ok)}
+.ok-ikon{color:var(--text-muted);transition:transform .18s ease}
+.paket.acik .ok-ikon{transform:rotate(180deg);color:var(--text)}
+.paket-baslik{font-size:1.02rem;font-weight:650;letter-spacing:-.01em;margin:0;color:var(--text);line-height:1.3}
+.paket-ozet{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.79rem;color:var(--text-muted)}
+.ozet-parca{display:inline-flex;align-items:center;gap:.25rem}
+.ozet-ayir{color:var(--border-strong)}
+
+.paket-govde{
+  display:none;border-top:1px solid var(--border);background:var(--surface-body);
+  padding:.75rem .95rem .9rem 1.15rem;flex-direction:column;gap:.6rem;
+}
+.paket.acik .paket-govde{display:flex}
+.hizli-serit{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.hizli-serit .btn-birincil{flex:1 1 auto;height:36px;justify-content:center}
+
+.materyal-liste{display:flex;flex-direction:column;gap:.5rem}
+.materyal-kart{
+  background:var(--surface);border:1px solid var(--border);border-radius:9px;
+  padding:.62rem .72rem;display:flex;flex-direction:column;gap:.48rem;
+}
+.materyal-ust{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.materyal-ad{font-size:.88rem;font-weight:600;color:var(--text);line-height:1.3}
+.materyal-dugmeler{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+
+.bos{
+  grid-column:1/-1;background:var(--surface);border:1px dashed var(--border-strong);
+  border-radius:var(--radius);padding:3rem 1.5rem;text-align:center;color:var(--text-muted);
+}
+.bos strong{display:block;color:var(--text);font-size:1rem;margin-bottom:.3rem}
+
+/* ---------- eşitleme, hafıza ve ayarlar ---------- */
+.kurulum-kapsa{max-width:560px;margin:1.5rem auto}
+.kurulum-kart{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.35rem;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:.95rem;
+  max-height:88vh;overflow-y:auto;
+}
+.kurulum-baslik{display:flex;align-items:center;gap:.75rem}
+.kurulum-kart h2{margin:0;font-size:1.12rem}
+.kurulum-kart h3{margin:0;font-size:.93rem;font-weight:700}
+.kurulum-kart p{margin:0;font-size:.84rem;color:var(--text-muted);line-height:1.45}
+.bolum-kutu{
+  background:var(--surface-body);border:1px solid var(--border);border-radius:12px;
+  padding:.9rem 1rem;display:flex;flex-direction:column;gap:.7rem;
+}
+.hafiza-ozet{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;
+  background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;
+  padding:.65rem .85rem;font-size:.82rem;
+}
+.alan{display:flex;flex-direction:column;gap:.32rem}
+.alan label{font-size:.8rem;font-weight:600}
+.alan-girdi{display:flex;align-items:center;gap:.4rem}
+.alan input{
+  width:100%;height:38px;padding:0 .75rem;border-radius:9px;
+  border:1px solid var(--border-strong);background:var(--surface);
+  font-size:.88rem;color:var(--text);
+}
+.alan input:focus{border-color:var(--accent);outline:none}
+.alan-ipucu{font-size:.75rem;color:var(--text-muted)}
+.kurulum-eylem{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+
+.ilerleme-kapsa{display:flex;flex-direction:column;gap:.4rem}
+.cubuk-dis{width:100%;height:9px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--border);overflow:hidden}
+.cubuk-ic{height:100%;width:0%;background:linear-gradient(90deg,var(--board),var(--yt));transition:width .14s}
+.ilerleme-yazi{font-size:.79rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+
+details.alt-ayar{border-top:1px solid var(--border);padding-top:.75rem}
+details.alt-ayar summary{font-size:.83rem;font-weight:600;color:var(--text-muted);cursor:pointer;user-select:none}
+details.alt-ayar[open] summary{color:var(--text);margin-bottom:.75rem}
+
+.modal-arka{
+  position:fixed;inset:0;z-index:35;background:rgba(2,6,23,.65);
+  display:none;place-items:center;padding:1rem;backdrop-filter:blur(4px);
+}
+.modal-arka.acik{display:grid}
+.modal-kutu{width:100%;max-width:540px}
+
+@keyframes parilda{0%,100%{opacity:.55}50%{opacity:.95}}
+.iskelet{
+  height:92px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--surface);padding:1rem 1.15rem;
+  display:flex;flex-direction:column;gap:.55rem;animation:parilda 1.3s ease-in-out infinite;
+}
+.iskelet-satir{height:12px;border-radius:6px;background:var(--surface-subtle)}
+
+/* ---------- görüntüleyici ---------- */
+#goruntuleyici{position:fixed;inset:0;z-index:40;background:#0f172a;display:none;flex-direction:column}
+#goruntuleyici.acik{display:flex}
+#cubuk{
+  display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+  padding:.55rem .8rem;background:#0f172a;border-bottom:1px solid rgba(255,255,255,.12);color:#e2e8f0;
+}
+.cubuk-baslik{font-size:.86rem;font-weight:600;color:#fff;margin-right:.4rem;max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cubuk-sekmeler{display:flex;gap:.3rem;flex-wrap:wrap}
+#cubuk .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#e2e8f0;height:30px;font-size:.8rem}
+#cubuk .btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+#cubuk .btn[aria-pressed=true]{background:#facc15;border-color:#facc15;color:#0f172a;font-weight:650}
+#cubuk .bosluk{margin-left:auto}
+#sahne{flex:1;position:relative;background:#1e293b}
+#sahne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.mobil-pdf-panel{
+  position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;
+  background:#0f172a;color:#f1f5f9;text-align:center;
+}
+.mobil-pdf-kutu{
+  max-width:360px;background:#131c2e;border:1px solid #243247;border-radius:14px;
+  padding:1.3rem;display:flex;flex-direction:column;gap:.75rem;
+}
+
+.toast{
+  position:fixed;right:1.25rem;bottom:1.25rem;z-index:50;
+  max-width:420px;padding:.75rem 1rem;border-radius:10px;
+  background:var(--toast-bg);color:var(--toast-text);font-size:.84rem;
+  box-shadow:0 10px 30px rgba(15,23,42,.28);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.toast.acik{opacity:1;transform:translateY(0);pointer-events:auto}
+.toast.hata{background:#991b1b;color:#fff}
+
+@media (max-width:700px){
+  header{position:static}
+  .ust-ic{padding:.75rem .9rem .65rem}
+  .ara-kutu{min-width:0;width:100%;flex-basis:100%}
+  .ara-kisayol{display:none}
+  main{padding:.85rem .9rem 2.5rem}
+  .izgara{grid-template-columns:1fr}
+  .sag-ozet{width:100%;margin-left:0;justify-content:space-between}
+  .cubuk-baslik{display:none}
+}
+</style>
+</head>
+<body>
+<div class="kur-serit" id="kurSerit" hidden>
+  <span>Matemito 101'i ana ekrana gerçek uygulama olarak kur</span>
+  <button type="button" id="kurBtn">Uygulamayı telefona kur</button>
+  <button type="button" class="kur-kapat" id="kurKapat" aria-label="Kapat">×</button>
+</div>
+
+<header>
+  <div class="ust-ic">
+    <div class="ust-satir">
+      <div class="marka">
+        <div class="logo" aria-hidden="true">
+          <img src="./icon-192.png?v=4" alt="Matemito 101">
+        </div>
+        <div class="marka-metin">
+          <h1>Matemito 101</h1>
+          <div class="marka-alt" id="altBilgi">Çevrimdışı Telefon Kütüphanesi</div>
+        </div>
+      </div>
+      <div class="sag-araclar">
+        <div class="ara-kutu" id="araKutu">
+          <span class="ara-ico" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" id="ara" placeholder="Ara: kesir, 13, tatil, föy…" aria-label="Ara">
+          <span class="ara-kisayol" id="araKisayol">/</span>
+          <button type="button" class="ara-temizle" id="araTemizle" title="Aramayı temizle" aria-label="Aramayı temizle">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn-lg" id="atlasBtn" title="Ortaokul Matematik Program Atlası (5-8. sınıf Maarif)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>
+          Program Atlası
+        </button>
+        <button type="button" class="btn btn-lg" id="temaBtn" aria-label="Temayı değiştir"></button>
+        <button type="button" class="btn btn-lg btn-vurgu" id="esitleBtn" title="Bilgisayarla eşitle veya yedek yükle">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="esitleBtnYazi">Eşitle / Yedek</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sekme-serit" id="havuzlar" role="group" aria-label="Sınıf ve havuz süzgeci"></div>
+    <div class="alt-serit" id="ozelSerit" hidden role="group" aria-label="Özel ders öğrencisi"></div>
+    <div class="arac-serit" id="aracSerit"></div>
+  </div>
+</header>
+
+<main id="anaIcerik">
+  <div class="izgara" id="izgara"></div>
+</main>
+
+<div class="modal-arka" id="ayarModal" role="dialog" aria-modal="true" aria-label="Eşitleme ve hafıza ayarları">
+  <div class="modal-kutu" id="ayarModalIcerik"></div>
+</div>
+
+<div id="goruntuleyici" role="dialog" aria-modal="true" aria-label="Görüntüleyici">
+  <div id="cubuk"></div>
+  <div id="sahne"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DB_AD = 'mk-yerel-havuz-v1';
+const DB_SURUM = 1;
+const WIFI_ADRES_ANAHTAR = 'mk-yerel-esitle-adres';
+const AYAR_ANAHTAR = 'mk-pwa-ayar';
+const ONBELLEK_ANAHTAR = 'mk-pwa-envanter-v1';
+
+let ayar = null;           // isteğe bağlı eski Drive ayarı
+let VERI = null;
+let durum = {};
+let bekleyenDurum = {};
+let yerelOzet = {dosyaSayisi: 0, toplamBayt: 0, sonEsitleme: ''};
+let calismaModu = 'yok';   // 'yerel' | 'drive' | 'yok'
+let kurulumOlayi = null;
+let acikBlobUrller = [];
+
+const secim = {
+  havuz: '',
+  ozelOgrenci: '',
+  tur: '',
+  tahtali: false,
+  basilmamis: false,
+  islenmemis: false,
+  sira: 'varsayilan',
+  ara: ''
+};
+const acikPaketler = new Set();
+
+const TUR = {
+  hafta: 'Haftalık',
+  tatil: 'Ara tatil',
+  kitap: 'Kitap ve fasikül',
+  sinav: 'Deneme ve yazılı',
+  ozel: 'Özel ders',
+  diger: 'Diğer',
+  arsiv: 'Eski sürümler'
+};
+const RENK = {
+  '5': '#d97706',
+  '6': '#0e7490',
+  '7': '#7c3aed',
+  '8': '#be123c',
+  'dyk': '#b45309',
+  'ataturk-6': '#15803d',
+  'ataturk-7': '#1d4ed8',
+  'arsiv': '#64748b'
+};
+const renkOf = h => RENK[h] || (h.startsWith('ozel-') ? '#4f46e5' : '#64748b');
+const $ = id => document.getElementById(id);
+const dar = () => matchMedia('(max-width: 700px)').matches;
+const kucult = s => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+const mbBicim = b => (Number(b || 0) / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+const bugunISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const simdiEtiket = () => {
+  const d = new Date();
+  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+
+/* ---------- IndexedDB Çevrimdışı Telefon Hafızası ---------- */
+let _dbSozu = null;
+function dbAc() {
+  if (_dbSozu) return _dbSozu;
+  _dbSozu = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_AD, DB_SURUM);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+      if (!db.objectStoreNames.contains('dosyalar')) db.createObjectStore('dosyalar', {keyPath: 'yol'});
+    };
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => { db.close(); _dbSozu = null; };
+      resolve(db);
+    };
+    req.onerror = () => { _dbSozu = null; reject(req.error); };
+  });
+  return _dbSozu;
+}
+
+async function metaOku(anahtar) {
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readonly');
+    const r = tx.objectStore('meta').get(anahtar);
+    r.onsuccess = () => resolve(r.result ?? null);
+    r.onerror = () => reject(r.error);
+  });
+}
+
+async function metaYaz(anahtar, deger) {
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readwrite');
+    tx.objectStore('meta').put(deger, anahtar);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function dosyaOku(yol) {
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('dosyalar', 'readonly');
+    const r = tx.objectStore('dosyalar').get(yol);
+    r.onsuccess = () => resolve(r.result || null);
+    r.onerror = () => reject(r.error);
+  });
+}
+
+async function dosyaKaydet(meta, blob) {
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('dosyalar', 'readwrite');
+    tx.objectStore('dosyalar').put({
+      yol: meta.yol,
+      dosyaAd: meta.dosyaAd,
+      tur: meta.tur || blob.type || 'application/octet-stream',
+      boyut: meta.boyut ?? blob.size,
+      mtime: meta.mtime || 0,
+      imza: meta.imza || `${blob.size}:0`,
+      blob
+    });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function dosyalariSil(yollar) {
+  if (!yollar || !yollar.length) return;
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('dosyalar', 'readwrite');
+    const st = tx.objectStore('dosyalar');
+    for (const y of yollar) st.delete(y);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function idbImzaHaritasi() {
+  const db = await dbAc();
+  return new Promise((resolve, reject) => {
+    const imzalar = {};
+    let dosyaSayisi = 0;
+    let toplamBayt = 0;
+    const tx = db.transaction('dosyalar', 'readonly');
+    const req = tx.objectStore('dosyalar').openCursor();
+    req.onsuccess = () => {
+      const cur = req.result;
+      if (!cur) {
+        resolve({imzalar, dosyaSayisi, toplamBayt});
+        return;
+      }
+      const v = cur.value;
+      imzalar[v.yol] = v.imza;
+      dosyaSayisi++;
+      toplamBayt += Number(v.boyut || 0);
+      cur.continue();
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbTemizle() {
+  const db = await dbAc();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(['meta', 'dosyalar'], 'readwrite');
+    tx.objectStore('meta').clear();
+    tx.objectStore('dosyalar').clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function kaliciDepolamaIste() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      await navigator.storage.persist();
+    }
+  } catch {}
+}
+
+function yerelDosyaUrl(yol, dosyaAd) {
+  return `./yerel-dosya/${encodeURIComponent(yol)}/${encodeURIComponent(dosyaAd || 'dosya.pdf')}`;
+}
+
+/* ---------- inline SVG ikonlar ---------- */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function ikon(tur, ekSinif = '') {
+  const s = document.createElementNS(SVG_NS, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('class', ekSinif ? `ico ${ekSinif}` : 'ico');
+  s.setAttribute('aria-hidden', 'true');
+  const yollar = {
+    play: ['M6 4l14 8-14 8V4z'],
+    doc: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6', 'M8 13h8', 'M8 17h5'],
+    print: ['M6 9V2h12v7', 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2', 'M6 14h12v8H6z'],
+    download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+    share: ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8', 'M16 6l-4-4-4 4', 'M12 2v13'],
+    note: ['M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z', 'M15 3v6h6', 'M8 13h8', 'M8 17h6'],
+    check: ['M20 6 9 17l-5-5'],
+    chevron: ['m6 9 6 6 6-6'],
+    fullscreen: ['M8 3H5a2 2 0 0 0-2 2v3', 'M21 8V5a2 2 0 0 0-2-2h-3', 'M3 16v3a2 2 0 0 0 2 2h3', 'M16 21h3a2 2 0 0 0 2-2v-3'],
+    external: ['M15 3h6v6', 'M10 14 21 3', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'],
+    close: ['M18 6 6 18', 'M6 6l12 12'],
+    board: ['M2 3h20v14H2z', 'M8 21h8', 'M12 17v4'],
+    sun: ['M12 3v2', 'M12 19v2', 'M4.93 4.93l1.41 1.41', 'M17.66 17.66l1.41 1.41', 'M3 12h2', 'M19 12h2', 'M4.93 19.07l1.41-1.41', 'M17.66 6.34l1.41-1.41', 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
+    moon: ['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'],
+    eye: ['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z']
+  };
+  for (const d of (yollar[tur] || [])) {
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute('d', d);
+    s.append(p);
+  }
+  return s;
+}
+
+function el(ad, ozellik = {}, ...cocuk) {
+  const e = document.createElement(ad);
+  for (const [k, v] of Object.entries(ozellik)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'tik') e.addEventListener('click', v);
+    else if (k === 'degis') e.addEventListener('change', v);
+    else if (k === 'sinif') e.className = v;
+    else e.setAttribute(k, v === true ? '' : String(v));
+  }
+  e.append(...cocuk.filter(c => c !== null && c !== undefined && c !== false));
+  return e;
+}
+
+const dugme = (icerik, tik, ek = {}) => el('button', {type: 'button', tik, ...ek}, ...(Array.isArray(icerik) ? icerik : [icerik]));
+
+let toastZaman = null;
+function bildir(mesaj, hataMi = false) {
+  const t = $('toast');
+  t.textContent = mesaj;
+  t.className = hataMi ? 'toast acik hata' : 'toast acik';
+  clearTimeout(toastZaman);
+  toastZaman = setTimeout(() => t.classList.remove('acik'), 4400);
+}
+
+/* ---------- Çevrimdışı dosya açma / indirme / paylaşma ---------- */
+const dosyaPaylasDestekli = () => typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+
+async function yerelDosyaAc(kaynakBilgi, indirMi = false) {
+  const yol = kaynakBilgi.yol || kaynakBilgi.id;
+  const dosyaAd = kaynakBilgi.dosyaAd || ((kaynakBilgi.ad || 'dokuman') + (kaynakBilgi.pdf ? '.pdf' : ''));
+  const kayit = await dosyaOku(yol);
+  if (!kayit || !kayit.blob) {
+    bildir('Bu dosya telefon hafızasında bulunamadı. Bilgisayarla eşitleyin.', true);
+    return;
+  }
+  if (!indirMi && navigator.serviceWorker && navigator.serviceWorker.controller) {
+    window.open(yerelDosyaUrl(yol, dosyaAd), '_blank', 'noopener');
+    return;
+  }
+  const u = URL.createObjectURL(kayit.blob);
+  const a = el('a', {href: u, download: dosyaAd, target: '_blank', rel: 'noopener'});
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
+
+async function yerelDosyaPaylas(kaynakBilgi, baslik = '') {
+  const yol = kaynakBilgi.yol || kaynakBilgi.id;
+  const kayit = await dosyaOku(yol);
+  if (!kayit || !kayit.blob) {
+    bildir('Bu dosya telefon hafızasında bulunamadı.', true);
+    return;
+  }
+  const dosyaAd = kayit.dosyaAd || kaynakBilgi.dosyaAd || 'dokuman.pdf';
+  const dosya = new File([kayit.blob], dosyaAd, {type: kayit.tur || 'application/pdf'});
+  if (dosyaPaylasDestekli() && navigator.canShare({files: [dosya]})) {
+    try {
+      await navigator.share({files: [dosya], title: baslik || dosyaAd});
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await yerelDosyaAc(kaynakBilgi, true);
+}
+
+/* ---------- Saf JS Akışlı (Streaming) ZIP Okuyucu (<10 MB RAM) ---------- */
+async function zipPaketYukle(file, ilerlemeBildir) {
+  const boyut = file.size;
+  if (boyut < 22) throw new Error('Geçersiz ZIP dosyası.');
+
+  // Son 65 KB içinde End of Central Directory (0x06054b50) imzasını ara
+  const kuyrukBoy = Math.min(boyut, 65557);
+  const kuyrukBuf = await file.slice(boyut - kuyrukBoy, boyut).arrayBuffer();
+  const kv = new DataView(kuyrukBuf);
+  let eocdPos = -1;
+  for (let i = kuyrukBoy - 22; i >= 0; i--) {
+    if (kv.getUint32(i, true) === 0x06054b50) {
+      eocdPos = i;
+      break;
+    }
+  }
+  if (eocdPos === -1) throw new Error('ZIP dizin tablosu (EOCD) bulunamadı.');
+
+  let cdBoyut = kv.getUint32(eocdPos + 12, true);
+  let cdBaslangic = kv.getUint32(eocdPos + 16, true);
+
+  // Zip64 EOCD desteği (4 GB üstü arşivler için)
+  if ((cdBaslangic === 0xFFFFFFFF || cdBoyut === 0xFFFFFFFF) && eocdPos >= 20 && kv.getUint32(eocdPos - 20, true) === 0x07064b50) {
+    const z64Offset = Number(kv.getBigUint64(eocdPos - 12, true));
+    const z64Buf = await file.slice(z64Offset, z64Offset + 56).arrayBuffer();
+    const zv = new DataView(z64Buf);
+    if (zv.getUint32(0, true) === 0x06064b50) {
+      cdBoyut = Number(zv.getBigUint64(40, true));
+      cdBaslangic = Number(zv.getBigUint64(48, true));
+    }
+  }
+
+  const cdBuf = await file.slice(cdBaslangic, cdBaslangic + cdBoyut).arrayBuffer();
+  const cd = new DataView(cdBuf);
+  const cdBytes = new Uint8Array(cdBuf);
+  const utf8 = new TextDecoder('utf-8');
+
+  const girdiler = new Map();
+  let p = 0;
+  while (p + 46 <= cdBoyut) {
+    if (cd.getUint32(p, true) !== 0x02014b50) break;
+    const yontem = cd.getUint16(p + 10, true);
+    const sikisikBoyut = cd.getUint32(p + 20, true);
+    const acikBoyut = cd.getUint32(p + 24, true);
+    const adUzunluk = cd.getUint16(p + 28, true);
+    const ekUzunluk = cd.getUint16(p + 30, true);
+    const yorumUzunluk = cd.getUint16(p + 32, true);
+    const yerelBaslikKonum = cd.getUint32(p + 42, true);
+    const ad = utf8.decode(cdBytes.subarray(p + 46, p + 46 + adUzunluk));
+    girdiler.set(ad, {ad, yontem, sikisikBoyut, acikBoyut, yerelBaslikKonum});
+    p += 46 + adUzunluk + ekUzunluk + yorumUzunluk;
+  }
+
+  async function girdiCikarBlob(g, tur = 'application/octet-stream') {
+    const lfhBuf = await file.slice(g.yerelBaslikKonum, g.yerelBaslikKonum + 30).arrayBuffer();
+    const lfh = new DataView(lfhBuf);
+    if (lfh.getUint32(0, true) !== 0x04034b50) throw new Error('Bozuk ZIP girdisi: ' + g.ad);
+    const adLen = lfh.getUint16(26, true);
+    const ekLen = lfh.getUint16(28, true);
+    const veriBas = g.yerelBaslikKonum + 30 + adLen + ekLen;
+    const dilim = file.slice(veriBas, veriBas + g.sikisikBoyut);
+
+    if (g.yontem === 0) {
+      const ab = await dilim.arrayBuffer();
+      return new Blob([ab], {type: tur});
+    }
+    if (g.yontem === 8) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Tarayıcınız ZIP açma (DecompressionStream) özelliğini desteklemiyor.');
+      }
+      const akis = dilim.stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      const ab = await new Response(akis).arrayBuffer();
+      return new Blob([ab], {type: tur});
+    }
+    throw new Error(`Desteklenmeyen ZIP sıkıştırma yöntemi (${g.yontem}): ${g.ad}`);
+  }
+
+  const paketGirdi = girdiler.get('_m101_paket.json');
+  if (!paketGirdi) throw new Error('Bu ZIP dosyası Matemito 101 yedek paketi (_m101_paket.json) değil.');
+
+  const paketJsonBlob = await girdiCikarBlob(paketGirdi, 'application/json');
+  const paketMeta = JSON.parse(await paketJsonBlob.text());
+  const dosyalar = paketMeta.dosyalar || [];
+  const mevcut = await idbImzaHaritasi();
+
+  const guncelYollar = new Set(dosyalar.map(x => x.yol));
+  const silinecek = Object.keys(mevcut.imzalar).filter(y => !guncelYollar.has(y));
+  const yazilacak = dosyalar.filter(d => mevcut.imzalar[d.yol] !== d.imza);
+
+  let tamam = 0;
+  let tamamBayt = 0;
+  const toplamBayt = yazilacak.reduce((a, x) => a + x.boyut, 0);
+
+  for (const meta of yazilacak) {
+    const g = girdiler.get('dosyalar/' + meta.yol);
+    if (!g) throw new Error('Pakette eksik dosya: ' + meta.yol);
+    const blob = await girdiCikarBlob(g, meta.tur);
+    await dosyaKaydet(meta, blob);
+    tamam++;
+    tamamBayt += meta.boyut;
+    if (ilerlemeBildir) ilerlemeBildir(tamam, yazilacak.length, tamamBayt, toplamBayt);
+  }
+
+  if (silinecek.length) await dosyalariSil(silinecek);
+
+  // Telefondaki eşitleme bekleyen işaretleri yeni paketin üstüne uygula
+  const birlesikDurum = {...(paketMeta.envanter?.durum || {})};
+  for (const [kimlik, alanlar] of Object.entries(bekleyenDurum || {})) {
+    const k = {...(birlesikDurum[kimlik] || {})};
+    for (const [alan, val] of Object.entries(alanlar || {})) {
+      if (val) k[alan] = val;
+      else delete k[alan];
+    }
+    if (Object.keys(k).length) birlesikDurum[kimlik] = k;
+    else delete birlesikDurum[kimlik];
+  }
+
+  const envanter = {...paketMeta.envanter, mod: 'yerel-havuz', durum: birlesikDurum};
+  const etiket = simdiEtiket();
+  await metaYaz('envanter', envanter);
+  await metaYaz('durum', birlesikDurum);
+  await metaYaz('sonEsitleme', etiket);
+  await kaliciDepolamaIste();
+
+  await yerelDurumuYukle();
+  return {toplam: dosyalar.length, guncellenen: yazilacak.length, silinen: silinecek.length};
+}
+
+/* ---------- Doğrudan & Köprü (postMessage) Wi-Fi Fark Eşitlemesi ---------- */
+let aktifEsitlemeUI = null; // { cubuk, yazi, bitir }
+
+function adresBicimle(girdi) {
+  let s = String(girdi || '').trim().replace(/\/+$/, '');
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'http://' + s;
+  try {
+    const u = new URL(s);
+    return `${u.protocol}//${u.host}`;
+  } catch {
+    return '';
+  }
+}
+
+async function dogrudanWifiEsitle(tabanUrl, pin, ui) {
+  // localhost / adb reverse veya HTTP ortamında pencere açmadan doğrudan fetch ile çalışır
+  const kontrolYanit = await fetch(tabanUrl + '/api/kontrol', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-M101-Pin': pin},
+    body: JSON.stringify({pin})
+  });
+  const kj = await kontrolYanit.json().catch(() => ({}));
+  if (!kontrolYanit.ok || kj.hata) throw new Error(kj.hata || ('HTTP ' + kontrolYanit.status));
+
+  ui.yazi('Telefon hafızası taranıyor ve değişiklik listesi hesaplanıyor…');
+  const mevcut = await idbImzaHaritasi();
+  const planYanit = await fetch(tabanUrl + '/api/plan', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-M101-Pin': pin},
+    body: JSON.stringify({pin, bekleyenDurum})
+  });
+  const plan = await planYanit.json();
+  if (!planYanit.ok || plan.hata) throw new Error(plan.hata || 'Plan alınamadı');
+
+  const tumDosyalar = plan.dosyalar || [];
+  const guncelYollar = new Set(tumDosyalar.map(x => x.yol));
+  const silinecek = Object.keys(mevcut.imzalar).filter(y => !guncelYollar.has(y));
+  const indirilecek = tumDosyalar.filter(x => mevcut.imzalar[x.yol] !== x.imza);
+  const toplamBayt = indirilecek.reduce((a, x) => a + x.boyut, 0);
+
+  let tamam = 0;
+  let tamamBayt = 0;
+  let sira = 0;
+
+  async function isci() {
+    while (sira < indirilecek.length) {
+      const meta = indirilecek[sira++];
+      const r = await fetch(`${tabanUrl}/api/dosya?yol=${encodeURIComponent(meta.yol)}`, {
+        headers: {'X-M101-Pin': pin}
+      });
+      if (!r.ok) throw new Error(`${meta.dosyaAd} indirilemedi (HTTP ${r.status})`);
+      const blob = await r.blob();
+      await dosyaKaydet(meta, blob);
+      tamam++;
+      tamamBayt += meta.boyut;
+      const yuzde = toplamBayt > 0 ? Math.round((tamamBayt / toplamBayt) * 100) : 100;
+      ui.ilerleme(yuzde, `İndiriliyor: ${tamam} / ${indirilecek.length} dosya (${mbBicim(tamamBayt)} / ${mbBicim(toplamBayt)})`);
+    }
+  }
+
+  if (indirilecek.length) await Promise.all([isci(), isci()]);
+  if (silinecek.length) await dosyalariSil(silinecek);
+
+  const etiket = simdiEtiket();
+  const envanter = {...plan.envanter, mod: 'yerel-havuz', durum: plan.durum};
+  await metaYaz('envanter', envanter);
+  await metaYaz('durum', plan.durum || {});
+  await metaYaz('bekleyenDurum', {});
+  await metaYaz('sonEsitleme', etiket);
+  await kaliciDepolamaIste();
+  await yerelDurumuYukle();
+  return indirilecek.length;
+}
+
+window.addEventListener('message', async e => {
+  const d = e.data;
+  if (!d || typeof d !== 'object' || !String(d.tip || '').startsWith('m101-')) return;
+
+  if (d.tip === 'm101-hazir') {
+    const mevcut = await idbImzaHaritasi();
+    e.source.postMessage({
+      tip: 'm101-mevcut',
+      imzalar: mevcut.imzalar,
+      bekleyenDurum
+    }, '*');
+    if (aktifEsitlemeUI) aktifEsitlemeUI.yazi('Bilgisayarla fark kontrolü yapılıyor…');
+    return;
+  }
+
+  if (d.tip === 'm101-plan') {
+    if (aktifEsitlemeUI) {
+      aktifEsitlemeUI.ilerleme(
+        d.indirilecekSayi === 0 ? 100 : 2,
+        d.indirilecekSayi === 0
+          ? 'Tüm dosyalar güncel, durum işaretleri kaydediliyor…'
+          : `${d.indirilecekSayi} yeni/değişen dosya (${mbBicim(d.indirilecekBayt)}) aktarılıyor…`
+      );
+    }
+    return;
+  }
+
+  if (d.tip === 'm101-dosya' && d.meta && d.buf) {
+    try {
+      const blob = new Blob([d.buf], {type: d.meta.tur || 'application/octet-stream'});
+      await dosyaKaydet(d.meta, blob);
+      e.source.postMessage({tip: 'm101-dosya-tamam', yol: d.meta.yol}, '*');
+    } catch (err) {
+      e.source.postMessage({tip: 'm101-dosya-tamam', yol: d.meta.yol, hata: err.message}, '*');
+    }
+    return;
+  }
+
+  if (d.tip === 'm101-ilerleme' && aktifEsitlemeUI) {
+    const yuzde = d.toplamBayt > 0 ? Math.round((d.tamamlananBayt / d.toplamBayt) * 100) : 100;
+    aktifEsitlemeUI.ilerleme(
+      yuzde,
+      `Aktarılıyor: ${d.tamamlananSayi} / ${d.toplamSayi} dosya (${mbBicim(d.tamamlananBayt)} / ${mbBicim(d.toplamBayt)})`
+    );
+    return;
+  }
+
+  if (d.tip === 'm101-bitti') {
+    if (d.silinecek && d.silinecek.length) await dosyalariSil(d.silinecek);
+    const etiket = simdiEtiket();
+    const envanter = {...d.envanter, mod: 'yerel-havuz', durum: d.durum};
+    await metaYaz('envanter', envanter);
+    await metaYaz('durum', d.durum || {});
+    await metaYaz('bekleyenDurum', {});
+    await metaYaz('sonEsitleme', etiket);
+    await kaliciDepolamaIste();
+    await yerelDurumuYukle();
+    if (aktifEsitlemeUI) aktifEsitlemeUI.bitir(null, d.indirilenSayi || 0);
+    $('ayarModal').classList.remove('acik');
+    bildir(
+      d.indirilenSayi
+        ? `Eşitleme tamamlandı: ${d.indirilenSayi} dosya güncellendi (${yerelOzet.dosyaSayisi} dosya telefonda hazır).`
+        : `Telefon hafızası ve durum işaretleri güncel (${yerelOzet.dosyaSayisi} dosya).`
+    );
+    return;
+  }
+
+  if (d.tip === 'm101-hata') {
+    if (aktifEsitlemeUI) aktifEsitlemeUI.bitir(d.hata || 'Eşitleme başarısız oldu.');
+    else bildir('Eşitleme hatası: ' + (d.hata || ''), true);
+  }
+});
+
+/* ---------- İsteğe Bağlı Apps Script (Drive) İstemcisi ---------- */
+function ayarOku() {
+  try {
+    const raw = localStorage.getItem(AYAR_ANAHTAR);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.url && o.anahtar) ? o : null;
+  } catch {
+    return null;
+  }
+}
+
+async function apiCagir(islem, ek = {}, hedefAyar = ayar) {
+  if (!hedefAyar?.url || !hedefAyar?.anahtar) {
+    throw new Error('Drive bağlantı ayarları eksik.');
+  }
+  const yanit = await fetch(hedefAyar.url, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({anahtar: hedefAyar.anahtar, islem, ...ek}),
+    redirect: 'follow'
+  });
+  if (!yanit.ok) throw new Error(`Sunucu yanıt vermedi (HTTP ${yanit.status}).`);
+  const metin = await yanit.text();
+  let veri;
+  try {
+    veri = JSON.parse(metin);
+  } catch {
+    throw new Error('Apps Script HTML döndürdü.');
+  }
+  if (veri?.hata) throw new Error(veri.hata);
+  return veri;
+}
+
+/* ---------- Eşitleme, Yedek Paketi ve Hafıza Yönetim Formu ---------- */
+function esitlemePaneli(modalMi = false) {
+  const kayitliAdres = localStorage.getItem(WIFI_ADRES_ANAHTAR) || '';
+  const bekleyenSayi = Object.keys(bekleyenDurum || {}).length;
+
+  const adresInput = el('input', {
+    type: 'text',
+    placeholder: '192.168.1.35:8766',
+    value: kayitliAdres,
+    autocomplete: 'off',
+    spellcheck: 'false'
+  });
+  const pinInput = el('input', {
+    type: 'text',
+    inputmode: 'numeric',
+    maxlength: '8',
+    placeholder: '6 haneli PIN (ör. 482915)',
+    autocomplete: 'off'
+  });
+
+  const ilerlemeKapsa = el('div', {sinif: 'ilerleme-kapsa', hidden: true});
+  const cubukIc = el('div', {sinif: 'cubuk-ic'});
+  const ilerlemeYazi = el('div', {sinif: 'ilerleme-yazi'}, 'Hazırlanıyor…');
+  ilerlemeKapsa.append(el('div', {sinif: 'cubuk-dis'}, cubukIc), ilerlemeYazi);
+
+  const wifiBtn = dugme('Wi-Fi Eşitlemeyi Başlat', async () => {
+    const tabanUrl = adresBicimle(adresInput.value);
+    const pin = pinInput.value.trim();
+    if (!tabanUrl) {
+      bildir('Bilgisayardaki IP:Port adresini girin (ör. 192.168.1.35:8766).', true);
+      adresInput.focus();
+      return;
+    }
+    if (!pin) {
+      bildir('Bilgisayar ekranındaki 6 haneli PIN kodunu girin.', true);
+      pinInput.focus();
+      return;
+    }
+    try { localStorage.setItem(WIFI_ADRES_ANAHTAR, adresInput.value.trim()); } catch {}
+
+    wifiBtn.disabled = true;
+    ilerlemeKapsa.hidden = false;
+    cubukIc.style.width = '0%';
+    ilerlemeYazi.textContent = 'Bilgisayara bağlanılıyor…';
+
+    const ui = {
+      yazi: m => { ilerlemeYazi.textContent = m; },
+      ilerleme: (yuzde, m) => {
+        cubukIc.style.width = Math.max(0, Math.min(100, yuzde)) + '%';
+        ilerlemeYazi.textContent = m;
+      },
+      bitir: (hata) => {
+        wifiBtn.disabled = false;
+        aktifEsitlemeUI = null;
+        if (hata) {
+          ilerlemeYazi.textContent = 'Hata: ' + hata;
+          bildir(hata, true);
+        }
+      }
+    };
+
+    // HTTPS -> yerel LAN HTTP karma içerik (Mixed Content) durumunu otomatik algıla
+    const dogrudanMumkun = location.protocol === 'http:' || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(tabanUrl);
+    if (dogrudanMumkun) {
+      try {
+        const sayi = await dogrudanWifiEsitle(tabanUrl, pin, ui);
+        wifiBtn.disabled = false;
+        if (modalMi) $('ayarModal').classList.remove('acik');
+        bildir(sayi ? `Eşitleme tamamlandı: ${sayi} dosya güncellendi.` : `Telefon hafızası güncel (${yerelOzet.dosyaSayisi} dosya).`);
+        return;
+      } catch (err) {
+        wifiBtn.disabled = false;
+        ilerlemeYazi.textContent = 'Hata: ' + err.message;
+        bildir('Bağlantı hatası: ' + err.message, true);
+        return;
+      }
+    }
+
+    // HTTPS PWA -> HTTP LAN köprü penceresi (Mixed Content kısıtına takılmadan tam hızda aktarır)
+    aktifEsitlemeUI = ui;
+    const pwaTemiz = location.href.split('#')[0];
+    const kopruUrl = `${tabanUrl}/kopru#pin=${encodeURIComponent(pin)}&hedef=${encodeURIComponent(location.origin)}&pwa=${encodeURIComponent(pwaTemiz)}`;
+    const pencere = window.open(kopruUrl, 'm101_kopru');
+    if (!pencere) {
+      aktifEsitlemeUI = null;
+      wifiBtn.disabled = false;
+      ilerlemeYazi.textContent = 'Tarayıcı açılır pencereyi engelledi. Lütfen izin verin veya .zip paketi yükleyin.';
+      bildir('Açılır pencere engellendi.', true);
+    } else {
+      ilerlemeYazi.textContent = 'Wi-Fi köprüsü açıldı, dosya aktarımı bekleniyor…';
+    }
+  }, {sinif: 'btn btn-lg btn-yt'});
+
+  // ZIP Paketi Yükleme
+  const dosyaSecici = el('input', {type: 'file', accept: '.zip,application/zip', hidden: true});
+  const zipYukleBtn = dugme([ikon('download', 'ico-sm'), 'Yedek Paketi (.zip) Seç ve Kur'], () => dosyaSecici.click(), {sinif: 'btn btn-lg btn-vurgu'});
+
+  dosyaSecici.addEventListener('change', async () => {
+    const f = dosyaSecici.files && dosyaSecici.files[0];
+    if (!f) return;
+    zipYukleBtn.disabled = true;
+    wifiBtn.disabled = true;
+    ilerlemeKapsa.hidden = false;
+    cubukIc.style.width = '2%';
+    ilerlemeYazi.textContent = `Paket okunuyor: ${f.name} (${mbBicim(f.size)})…`;
+    try {
+      const sonuc = await zipPaketYukle(f, (tamam, toplam, tamamBayt, topBayt) => {
+        const yuzde = topBayt > 0 ? Math.round((tamamBayt / topBayt) * 100) : Math.round((tamam / Math.max(1, toplam)) * 100);
+        cubukIc.style.width = yuzde + '%';
+        ilerlemeYazi.textContent = `Telefon hafızasına yazılıyor: ${tamam} / ${toplam} (${mbBicim(tamamBayt)} / ${mbBicim(topBayt)})`;
+      });
+      if (modalMi) $('ayarModal').classList.remove('acik');
+      bildir(`Yedek kuruldu: ${sonuc.toplam} dosya telefon hafızasında hazır (${sonuc.guncellenen} yeni/değişen).`);
+    } catch (err) {
+      ilerlemeYazi.textContent = 'Paket hatası: ' + err.message;
+      bildir('ZIP yüklenemedi: ' + err.message, true);
+    } finally {
+      zipYukleBtn.disabled = false;
+      wifiBtn.disabled = false;
+      dosyaSecici.value = '';
+    }
+  });
+
+  // Durum dışa aktarma & hafıza sıfırlama
+  const durumIndirBtn = yerelOzet.dosyaSayisi > 0 ? dugme('Durum JSON İndir', () => {
+    const blob = new Blob([JSON.stringify(durum || {}, null, 1)], {type: 'application/json'});
+    const u = URL.createObjectURL(blob);
+    const a = el('a', {href: u, download: 'materyal-durumu.json'});
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 5000);
+  }, {sinif: 'btn'}) : null;
+
+  const hafizaSilBtn = yerelOzet.dosyaSayisi > 0 ? dugme('Telefon Hafızasını Sil', async () => {
+    if (!confirm(`Telefonda kayıtlı ${yerelOzet.dosyaSayisi} dosya (${mbBicim(yerelOzet.toplamBayt)}) silinsin mi?`)) return;
+    await idbTemizle();
+    await yerelDurumuYukle();
+    if (modalMi) $('ayarModal').classList.remove('acik');
+    bildir('Telefon hafızasındaki çevrimdışı yedek temizlendi.');
+  }, {sinif: 'btn btn-tehlike'}) : null;
+
+  // İsteğe bağlı Drive bölümü
+  const mevcutDrive = ayar || {url: '', anahtar: ''};
+  const dUrl = el('input', {type: 'url', placeholder: 'https://script.google.com/macros/s/.../exec', value: mevcutDrive.url || '', autocomplete: 'off'});
+  const dAnahtar = el('input', {type: 'password', placeholder: 'ERISIM_ANAHTARI', value: mevcutDrive.anahtar || '', autocomplete: 'off'});
+  const driveKaydetBtn = dugme('Drive Bağla', async () => {
+    const url = dUrl.value.trim();
+    const anahtar = dAnahtar.value.trim();
+    if (!url || !anahtar) { bildir('Drive adresi ve erişim anahtarı gerekli.', true); return; }
+    driveKaydetBtn.disabled = true;
+    try {
+      await apiCagir('kontrol', {}, {url, anahtar});
+      ayar = {url, anahtar};
+      localStorage.setItem(AYAR_ANAHTAR, JSON.stringify(ayar));
+      if (modalMi) $('ayarModal').classList.remove('acik');
+      bildir('Drive yedek bağlantısı kaydedildi.');
+      if (calismaModu !== 'yerel') driveYukle(true);
+    } catch (err) {
+      bildir(err.message, true);
+    } finally {
+      driveKaydetBtn.disabled = false;
+    }
+  }, {sinif: 'btn'});
+
+  const driveSilBtn = ayar ? dugme('Drive Bağlantısını Kaldır', () => {
+    localStorage.removeItem(AYAR_ANAHTAR);
+    localStorage.removeItem(ONBELLEK_ANAHTAR);
+    ayar = null;
+    if (calismaModu === 'drive') { VERI = null; calismaModu = 'yok'; }
+    if (modalMi) $('ayarModal').classList.remove('acik');
+    ciz();
+  }, {sinif: 'btn btn-tehlike'}) : null;
+
+  const hafizaDurumMetni = yerelOzet.dosyaSayisi > 0
+    ? `${yerelOzet.dosyaSayisi} dosya (${mbBicim(yerelOzet.toplamBayt)}) telefonda kayıtlı` +
+      (yerelOzet.sonEsitleme ? ` · Son: ${yerelOzet.sonEsitleme}` : '') +
+      (bekleyenSayi ? ` · ${bekleyenSayi} bekleyen işaret` : '')
+    : 'Henüz telefon hafızasına çevrimdışı arşiv kurulmadı.';
+
+  return el('div', {sinif: 'kurulum-kart'},
+    el('div', {sinif: 'kurulum-baslik'},
+      el('div', {sinif: 'logo', 'aria-hidden': 'true'}, el('img', {src: './icon-192.png?v=4', alt: 'Matemito 101'})),
+      el('div', {style: 'flex:1'},
+        el('h2', {}, 'Telefon Hafızası & Eşitleme'),
+        el('p', {}, 'Tüm arşivi Drive olmadan telefon hafızasında tutar; internetsiz anında açar.')
+      ),
+      modalMi ? dugme(ikon('close', 'ico-sm'), () => $('ayarModal').classList.remove('acik'), {sinif: 'btn', title: 'Kapat'}) : null
+    ),
+
+    el('div', {sinif: 'hafiza-ozet'},
+      el('span', {style: 'font-weight:600'}, hafizaDurumMetni),
+      el('div', {style: 'display:flex;gap:.35rem;flex-wrap:wrap'}, durumIndirBtn, hafizaSilBtn)
+    ),
+
+    ilerlemeKapsa,
+
+    el('div', {sinif: 'bolum-kutu'},
+      el('h3', {}, '1. Ev / Ortak Wi-Fi ile Bilgisayardan Eşitle'),
+      el('p', {}, 'Bilgisayarda Kütüphane uygulamasından "Telefonla eşitle" düğmesine (veya engine kutuphane --esitle komutuna) basın; yalnızca değişen dosyalar ve Basıldı/İşlendi işaretleri eşitlenir.'),
+      el('div', {sinif: 'alan'},
+        el('label', {}, 'Bilgisayar Ağ Adresi (IP:Port)'),
+        adresInput
+      ),
+      el('div', {sinif: 'alan'},
+        el('label', {}, '6 Haneli Geçici PIN'),
+        pinInput
+      ),
+      el('div', {sinif: 'kurulum-eylem'}, wifiBtn)
+    ),
+
+    el('div', {sinif: 'bolum-kutu'},
+      el('h3', {}, '2. Kablolu / Ağsız Yedek Paketi (.zip) Kur'),
+      el('p', {}, 'Bilgisayarda üretilen Matemito101_Yedek.zip dosyasını USB veya Quick Share ile telefona atıp seçin.'),
+      dosyaSecici,
+      el('div', {sinif: 'kurulum-eylem'}, zipYukleBtn)
+    ),
+
+    el('details', {sinif: 'alt-ayar'},
+      el('summary', {}, 'İsteğe Bağlı: Google Drive Bulut Bağlantısı'),
+      el('div', {style: 'display:flex;flex-direction:column;gap:.55rem'},
+        el('div', {sinif: 'alan'}, el('label', {}, 'Apps Script (/exec) Adresi'), dUrl),
+        el('div', {sinif: 'alan'}, el('label', {}, 'Erişim Anahtarı'), dAnahtar),
+        el('div', {sinif: 'kurulum-eylem'}, driveKaydetBtn, driveSilBtn)
+      )
+    )
+  );
+}
+
+/* ---------- Görüntüleyici ---------- */
+let acanOge = null;
+const htmlOnbellek = new Map();
+
+function blobTemizle() {
+  for (const u of acikBlobUrller) {
+    try { URL.revokeObjectURL(u); } catch {}
+  }
+  acikBlobUrller = [];
+}
+
+function ac(baslik, sayfalar) {
+  if (!sayfalar.length) return;
+  if (dar() && sayfalar.length === 1 && !sayfalar[0].html) {
+    if (calismaModu === 'yerel') yerelDosyaAc(sayfalar[0], false);
+    else window.open(sayfalar[0].url, '_blank', 'noopener');
+    return;
+  }
+  blobTemizle();
+  acanOge = document.activeElement;
+  const cubuk = $('cubuk'), sahne = $('sahne');
+  cubuk.replaceChildren(); sahne.replaceChildren();
+  const cerceveler = [], sekmeler = [];
+  let etkin = 0;
+
+  const yukleCerceve = async (i, kapsayici) => {
+    const s = sayfalar[i];
+
+    if (s.dogrudan) {
+      const f = el('iframe', {src: s.url, title: s.sekme, allow: 'fullscreen'});
+      f.addEventListener('load', () => {
+        try {
+          const tema = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+          f.contentDocument.documentElement.dataset.theme = tema;
+          f.contentWindow.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !document.fullscreenElement) kapat();
+          });
+        } catch {}
+      });
+      kapsayici.append(f);
+      return;
+    }
+
+    if (calismaModu === 'yerel') {
+      const yol = s.yol || s.id;
+      const kayit = await dosyaOku(yol);
+      if (!kayit || !kayit.blob) {
+        const f = el('iframe', {title: s.sekme});
+        f.srcdoc = '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;padding:2rem;color:#ef4444">Bu dosya telefon hafızasında bulunamadı. Bilgisayarla eşitleyin.</body>';
+        kapsayici.append(f);
+        return;
+      }
+      if (s.html) {
+        const f = el('iframe', {title: s.sekme, allow: 'fullscreen'});
+        f.srcdoc = await kayit.blob.text();
+        kapsayici.append(f);
+        return;
+      }
+      if (dar() && s.pdf) {
+        const panel = el('div', {sinif: 'mobil-pdf-panel'},
+          el('div', {sinif: 'mobil-pdf-kutu'},
+            el('strong', {}, s.sekme),
+            el('div', {style: 'font-size:.84rem;color:#94a3b8'}, `${kayit.dosyaAd} (${mbBicim(kayit.boyut)}) telefon hafızasında hazır.`),
+            dugme([ikon('doc', 'ico-sm'), "PDF Okuyucuda Aç"], () => yerelDosyaAc(s, false), {sinif: 'btn btn-lg btn-yt'}),
+            dosyaPaylasDestekli() ? dugme([ikon('share', 'ico-sm'), 'Paylaş / Yazdır'], () => yerelDosyaPaylas(s, baslik), {sinif: 'btn btn-lg'}) : null
+          )
+        );
+        kapsayici.append(panel);
+        return;
+      }
+      const f = el('iframe', {title: s.sekme, allow: 'fullscreen'});
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        f.src = yerelDosyaUrl(yol, kayit.dosyaAd);
+      } else {
+        const bUrl = URL.createObjectURL(kayit.blob);
+        acikBlobUrller.push(bUrl);
+        f.src = bUrl;
+      }
+      kapsayici.append(f);
+      return;
+    }
+
+    // Drive modu geri uyumluluğu
+    const f = el('iframe', {title: s.sekme, allow: 'fullscreen'});
+    kapsayici.append(f);
+    if (s.html && s.id) {
+      const hazir = htmlOnbellek.get(s.id);
+      if (hazir) { f.srcdoc = hazir; return; }
+      f.srcdoc = '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;padding:2rem;color:#475569">Drive\'dan yükleniyor…</body>';
+      apiCagir('html', {id: s.id})
+        .then(res => { htmlOnbellek.set(s.id, res.html); f.srcdoc = res.html; })
+        .catch(err => { f.src = s.onizle || s.url; bildir('HTML yüklenemedi: ' + err.message, true); });
+    } else {
+      f.src = s.onizle || s.url;
+    }
+  };
+
+  const goster = i => {
+    etkin = i;
+    if (!cerceveler[i]) {
+      const katman = el('div', {style: 'position:absolute;inset:0'});
+      cerceveler[i] = katman;
+      sahne.append(katman);
+      yukleCerceve(i, katman);
+    }
+    cerceveler.forEach((c, j) => c && (c.style.visibility = j === i ? 'visible' : 'hidden'));
+    sekmeler.forEach((s, j) => s.setAttribute('aria-pressed', String(j === i)));
+  };
+
+  sayfalar.forEach((s, i) => sekmeler.push(dugme(s.sekme, () => goster(i), {sinif: 'btn'})));
+  cubuk.append(
+    el('span', {sinif: 'cubuk-baslik', title: baslik}, baslik),
+    el('div', {sinif: 'cubuk-sekmeler'}, ...sekmeler),
+    el('span', {sinif: 'bosluk'}),
+    (calismaModu === 'yerel' && dosyaPaylasDestekli())
+      ? dugme([ikon('share', 'ico-sm'), 'Paylaş'], () => yerelDosyaPaylas(sayfalar[etkin], baslik), {sinif: 'btn'})
+      : null,
+    dugme([ikon('fullscreen', 'ico-sm'), 'Tam ekran'], () => document.fullscreenElement ? document.exitFullscreen() : $('goruntuleyici').requestFullscreen(), {sinif: 'btn'}),
+    dugme([ikon('external', 'ico-sm'), (calismaModu === 'yerel' || sayfalar[0]?.dogrudan) ? 'Dışarıda aç' : "Drive'da aç"], () => {
+      const secili = sayfalar[etkin];
+      if (secili.dogrudan) window.open(secili.url, '_blank', 'noopener');
+      else if (calismaModu === 'yerel') yerelDosyaAc(secili, false);
+      else window.open(secili.url, '_blank', 'noopener');
+    }, {sinif: 'btn'}),
+    dugme([ikon('close', 'ico-sm'), 'Kapat'], kapat, {sinif: 'btn', title: 'Esc ile kapat'})
+  );
+  $('goruntuleyici').classList.add('acik');
+  document.body.style.overflow = 'hidden';
+  document.title = baslik;
+  goster(0);
+}
+
+function kapat() {
+  if (!$('goruntuleyici').classList.contains('acik')) return;
+  if (document.fullscreenElement) document.exitFullscreen();
+  $('goruntuleyici').classList.remove('acik');
+  $('sahne').replaceChildren();
+  blobTemizle();
+  document.body.style.overflow = '';
+  document.title = 'Matemito 101 · Kütüphane';
+  acanOge?.focus();
+}
+
+/* ---------- Kartlar ve Çevrimdışı İşaretleme ---------- */
+function tarihKisa(iso) {
+  return iso ? iso.split('-').reverse().slice(0, 2).join('.') : '';
+}
+
+function isaretBtn(kimlik, alan, yazi) {
+  const var_ = durum[kimlik]?.[alan];
+  const t = tarihKisa(var_);
+  return dugme(
+    [ikon('check', 'ico-sm'), t ? `${yazi} (${t})` : yazi],
+    async ev => {
+      const btn = ev.currentTarget;
+      btn.disabled = true;
+      if (calismaModu === 'yerel') {
+        const yeniDeger = !var_ ? bugunISO() : null;
+        const k = {...(durum[kimlik] || {})};
+        if (yeniDeger) k[alan] = yeniDeger;
+        else delete k[alan];
+        if (Object.keys(k).length) durum[kimlik] = k;
+        else delete durum[kimlik];
+
+        const bk = {...(bekleyenDurum[kimlik] || {})};
+        bk[alan] = yeniDeger;
+        bekleyenDurum[kimlik] = bk;
+
+        await metaYaz('durum', durum);
+        await metaYaz('bekleyenDurum', bekleyenDurum);
+        ustBilgiGuncelle();
+        ciz();
+        return;
+      }
+
+      apiCagir('durum', {kimlik, alan, deger: !var_})
+        .then(res => {
+          durum = res.durum || {};
+          if (VERI) {
+            VERI.durum = durum;
+            try { localStorage.setItem(ONBELLEK_ANAHTAR, JSON.stringify(VERI)); } catch {}
+          }
+          ciz();
+        })
+        .catch(err => {
+          btn.disabled = false;
+          bildir('Durum güncellenemedi: ' + err.message, true);
+        });
+    },
+    {sinif: 'btn btn-isaret', 'aria-pressed': String(!!var_)}
+  );
+}
+
+function dersSayfalari(g) {
+  const sekme = (ad, i, n) => n > 1 ? `${ad} ${i + 1}` : ad;
+  return [
+    ...g.tahta.map((t, i) => ({...t, sekme: sekme('Tahta', i, g.tahta.length), pdf: false, html: t.html !== false})),
+    ...g.materyaller.flatMap(m => m.ogrenci.filter(d => d.pdf).map(d => ({...d, sekme: m.ad, pdf: true, html: false})))
+  ];
+}
+
+function ozetMetni(g) {
+  const parcalar = [];
+  if (g.materyaller.length) parcalar.push(`${g.materyaller.length} doküman`);
+  if (g.tahta.length) parcalar.push('Tahta akışı');
+  if (g.notlar.length) parcalar.push('Öğretmen notu');
+  if (!parcalar.length) return ['Dosya yok'];
+  const sonuc = [];
+  parcalar.forEach((p, i) => {
+    if (i > 0) sonuc.push(el('span', {sinif: 'ozet-ayir'}, '·'));
+    sonuc.push(el('span', {sinif: 'ozet-parca'}, p));
+  });
+  return sonuc;
+}
+
+function kart(g) {
+  const acik = acikPaketler.has(g.id);
+  const renk = renkOf(g.havuz);
+  const ad = `${g.havuzAd} · ${g.baslik}`;
+
+  const basilanSayi = g.materyaller.filter(m => durum[m.id]?.basildi).length;
+  const toplamMat = g.materyaller.length;
+  const islendiVar = !!durum[g.id]?.islendi;
+
+  const durumSag = el('div', {sinif: 'durum-sag'});
+  if (islendiVar) {
+    durumSag.append(el('span', {sinif: 'durum-rozet tamam'}, '✓ İşlendi'));
+  } else if (toplamMat > 0 && basilanSayi === toplamMat) {
+    durumSag.append(el('span', {sinif: 'durum-rozet tamam'}, '✓ Basıldı'));
+  } else if (basilanSayi > 0) {
+    durumSag.append(el('span', {sinif: 'durum-rozet'}, `Basıldı ${basilanSayi}/${toplamMat}`));
+  }
+  durumSag.append(ikon('chevron', 'ok-ikon'));
+
+  const baslikBtn = el('button', {
+    type: 'button',
+    sinif: 'paket-bas',
+    'aria-expanded': String(acik),
+    tik: () => {
+      if (acikPaketler.has(g.id)) acikPaketler.delete(g.id);
+      else acikPaketler.add(g.id);
+      ciz();
+    }
+  },
+    el('div', {sinif: 'paket-ust'},
+      el('span', {sinif: 'rozet'}, g.havuzAd),
+      el('span', {sinif: 'meta-tur'}, (TUR[g.tur] || g.tur) + (g.tarih ? ` · ${g.tarih}` : '')),
+      durumSag
+    ),
+    el('h2', {sinif: 'paket-baslik'}, g.baslik),
+    el('div', {sinif: 'paket-ozet'}, ...ozetMetni(g))
+  );
+
+  const govde = el('div', {sinif: 'paket-govde'});
+  if (acik) {
+    const hizli = [];
+    if (g.tahta.length) {
+      const ogrenciVar = g.materyaller.some(m => m.ogrenci.some(d => d.pdf));
+      hizli.push(dugme(
+        [ikon('play', 'ico-sm'), ogrenciVar ? 'Dersi aç (Tahta + Föy)' : 'Tahtayı aç'],
+        () => ac(ad, dersSayfalari(g)),
+        {sinif: 'btn btn-birincil'}
+      ));
+    }
+    g.notlar.forEach(n => hizli.push(dugme(
+      [ikon('note', 'ico-sm'), n.ad.replace(' (html)', '')],
+      () => ac(ad, [{...n, sekme: n.ad, pdf: false, html: true}]),
+      {sinif: 'btn'}
+    )));
+    hizli.push(isaretBtn(g.id, 'islendi', 'İşlendi'));
+    if (hizli.length) govde.append(el('div', {sinif: 'hizli-serit'}, ...hizli));
+
+    const liste = el('div', {sinif: 'materyal-liste'});
+    for (const m of g.materyaller) {
+      const mUst = el('div', {sinif: 'materyal-ust'},
+        el('div', {sinif: 'materyal-ad'}, m.ad),
+        isaretBtn(m.id, 'basildi', 'Basıldı')
+      );
+      const dugmeler = el('div', {sinif: 'materyal-dugmeler'});
+
+      const ekle = (yazi, list, ekSinif, ikonAd) => list.forEach(x => {
+        if (calismaModu === 'yerel') {
+          dugmeler.append(dugme(
+            [ikon(ikonAd, 'ico-sm'), yazi],
+            () => {
+              if (dar() && !x.html) yerelDosyaAc(x, false);
+              else ac(ad, [{...x, sekme: `${m.ad} · ${yazi}`}]);
+            },
+            {sinif: ekSinif}
+          ));
+        } else if (dar()) {
+          dugmeler.append(el('a', {sinif: ekSinif, href: x.url, target: '_blank', rel: 'noopener'}, ikon(ikonAd, 'ico-sm'), yazi));
+        } else {
+          dugmeler.append(dugme(
+            [ikon(ikonAd, 'ico-sm'), yazi],
+            () => ac(ad, [{...x, sekme: `${m.ad} · ${yazi}`}]),
+            {sinif: ekSinif}
+          ));
+        }
+      });
+
+      ekle('Öğrenci', m.ogrenci, 'btn btn-vurgu', 'doc');
+      ekle('A4 Baskı', m.baski, 'btn', 'print');
+      ekle('Öğretmen', m.ogretmen, 'btn', 'doc');
+
+      const indirKaynak = m.baski[0] || m.ogrenci[0] || m.ogretmen[0];
+      if (indirKaynak) {
+        if (calismaModu === 'yerel') {
+          if (dosyaPaylasDestekli()) {
+            dugmeler.append(dugme(
+              [ikon('share', 'ico-sm'), m.baski.length ? 'Paylaş (A4)' : 'Paylaş'],
+              () => yerelDosyaPaylas(indirKaynak, `${ad} · ${m.ad}`),
+              {sinif: 'btn', title: 'Telefon uygulamalarına gönder veya yazdır'}
+            ));
+          } else {
+            dugmeler.append(dugme(
+              [ikon('download', 'ico-sm'), m.baski.length ? 'İndir (A4)' : 'İndir'],
+              () => yerelDosyaAc(indirKaynak, true),
+              {sinif: 'btn'}
+            ));
+          }
+        } else {
+          dugmeler.append(el('a', {
+            sinif: 'btn',
+            href: indirKaynak.indir || indirKaynak.url,
+            target: '_blank',
+            rel: 'noopener'
+          }, ikon('download', 'ico-sm'), m.baski.length ? 'İndir (A4)' : 'İndir'));
+        }
+      }
+      liste.append(el('div', {sinif: 'materyal-kart'}, mUst, dugmeler));
+    }
+    if (g.materyaller.length) govde.append(liste);
+  }
+
+  return el('article', {
+    sinif: acik ? 'paket acik' : 'paket',
+    style: `--renk:${renk}`
+  }, baslikBtn, govde);
+}
+
+/* ---------- Filtreleme ve Sıralama ---------- */
+function havuzUyar(g) {
+  if (!secim.havuz) return true;
+  if (secim.havuz === 'ozel') {
+    return secim.ozelOgrenci ? g.havuz === secim.ozelOgrenci : g.havuz.startsWith('ozel-');
+  }
+  return g.havuz === secim.havuz;
+}
+
+function uyar(g) {
+  if (!havuzUyar(g)) return false;
+  if (secim.tur && g.tur !== secim.tur) return false;
+  if (secim.tahtali && !g.tahta.length) return false;
+  if (secim.basilmamis && !g.materyaller.some(m => !durum[m.id]?.basildi)) return false;
+  if (secim.islenmemis && !!durum[g.id]?.islendi) return false;
+  if (secim.ara.trim()) {
+    const metin = kucult([g.havuzAd, g.baslik, g.tarih, TUR[g.tur], ...g.materyaller.map(m => m.ad)].join(' '));
+    if (!kucult(secim.ara).trim().split(/\s+/).every(s => metin.includes(s))) return false;
+  }
+  return true;
+}
+
+function sirala(liste) {
+  if (secim.sira === 'varsayilan') return liste;
+  const kopya = [...liste];
+  if (secim.sira === 'yeni') {
+    kopya.sort((a, b) => (b.no - a.no) || (b.siraTarih || '').localeCompare(a.siraTarih || '') || a.baslik.localeCompare(b.baslik, 'tr'));
+  } else if (secim.sira === 'sinif') {
+    const siraMap = new Map(VERI.havuzlar.map((h, i) => [h.id, i]));
+    kopya.sort((a, b) => (siraMap.get(a.havuz) ?? 999) - (siraMap.get(b.havuz) ?? 999) || (b.no - a.no) || a.baslik.localeCompare(b.baslik, 'tr'));
+  } else if (secim.sira === 'ad') {
+    kopya.sort((a, b) => a.baslik.localeCompare(b.baslik, 'tr') || a.havuzAd.localeCompare(b.havuzAd, 'tr'));
+  }
+  return kopya;
+}
+
+function filtreAktifMi() {
+  return !!(secim.havuz || secim.ozelOgrenci || secim.tur || secim.tahtali || secim.basilmamis || secim.islenmemis || secim.ara.trim() || secim.sira !== 'varsayilan');
+}
+
+function temizleFiltreler() {
+  secim.havuz = '';
+  secim.ozelOgrenci = '';
+  secim.tur = '';
+  secim.tahtali = false;
+  secim.basilmamis = false;
+  secim.islenmemis = false;
+  secim.sira = 'varsayilan';
+  secim.ara = '';
+  $('ara').value = '';
+  ciz();
+}
+
+function iskeletGoster() {
+  $('izgara').replaceChildren(...Array.from({length: 6}, () =>
+    el('div', {sinif: 'iskelet'},
+      el('div', {sinif: 'iskelet-satir', style: 'width:38%'}),
+      el('div', {sinif: 'iskelet-satir', style: 'width:68%;height:16px'}),
+      el('div', {sinif: 'iskelet-satir', style: 'width:50%'})
+    )
+  ));
+}
+
+function ustBilgiGuncelle() {
+  const bekleyenSayi = Object.keys(bekleyenDurum || {}).length;
+  $('esitleBtnYazi').textContent = bekleyenSayi ? `Eşitle (${bekleyenSayi})` : 'Eşitle / Yedek';
+  if (calismaModu === 'yerel' && VERI) {
+    $('altBilgi').textContent =
+      `Telefon Hafızası · ${yerelOzet.dosyaSayisi} dosya (${mbBicim(yerelOzet.toplamBayt)})` +
+      (yerelOzet.sonEsitleme ? ` · ${yerelOzet.sonEsitleme.split(' ')[0]}` : '');
+  } else if (calismaModu === 'drive' && VERI) {
+    $('altBilgi').textContent = `Google Drive · ${VERI.dosyaSayisi || ''} dosya · ${VERI.guncel}`;
+  } else {
+    $('altBilgi').textContent = 'Başlamak için bilgisayarınızla eşitleyin';
+  }
+}
+
+function ciz() {
+  $('araTemizle').classList.toggle('gorunur', !!secim.ara.length);
+  $('araKisayol').hidden = !!secim.ara.length;
+  const veriHazir = !!VERI;
+  $('araKutu').hidden = !veriHazir;
+  ustBilgiGuncelle();
+
+  if (!veriHazir) {
+    $('havuzlar').replaceChildren();
+    $('ozelSerit').hidden = true;
+    $('aracSerit').replaceChildren();
+    if (calismaModu === 'drive' && ayar) return;
+    $('izgara').replaceChildren(el('div', {sinif: 'kurulum-kapsa', style: 'grid-column:1/-1'}, esitlemePaneli(false)));
+    return;
+  }
+
+  const okulHavuzlari = VERI.havuzlar.filter(h => !h.id.startsWith('ozel-') && h.id !== 'arsiv');
+  const ozelHavuzlar = VERI.havuzlar.filter(h => h.id.startsWith('ozel-'));
+  const arsivHavuz = VERI.havuzlar.find(h => h.id === 'arsiv');
+
+  const sayiBul = pred => VERI.gruplar.filter(pred).length;
+  const sekmeBtn = (yazi, sayi, aktif, tik, renk = '') => dugme(
+    [
+      renk ? el('span', {sinif: 'nokta', style: `--renk:${renk}`}) : null,
+      el('span', {}, yazi),
+      el('span', {sinif: 'sayi'}, String(sayi))
+    ],
+    tik,
+    {sinif: 'sekme', 'aria-pressed': String(aktif)}
+  );
+
+  const sekmeler = [
+    sekmeBtn('Tümü', VERI.gruplar.length, !secim.havuz, () => { secim.havuz = ''; secim.ozelOgrenci = ''; ciz(); })
+  ];
+  for (const h of okulHavuzlari) {
+    sekmeler.push(sekmeBtn(h.ad, sayiBul(g => g.havuz === h.id), secim.havuz === h.id, () => {
+      secim.havuz = h.id; secim.ozelOgrenci = ''; ciz();
+    }, renkOf(h.id)));
+  }
+  if (ozelHavuzlar.length) {
+    sekmeler.push(sekmeBtn('Özel ders', sayiBul(g => g.havuz.startsWith('ozel-')), secim.havuz === 'ozel', () => {
+      secim.havuz = 'ozel'; ciz();
+    }, '#4f46e5'));
+  }
+  if (arsivHavuz) {
+    sekmeler.push(sekmeBtn('Arşiv', sayiBul(g => g.havuz === 'arsiv'), secim.havuz === 'arsiv', () => {
+      secim.havuz = 'arsiv'; secim.ozelOgrenci = ''; ciz();
+    }, renkOf('arsiv')));
+  }
+  $('havuzlar').replaceChildren(...sekmeler);
+
+  const ozelSerit = $('ozelSerit');
+  if (secim.havuz === 'ozel' && ozelHavuzlar.length) {
+    ozelSerit.hidden = false;
+    ozelSerit.replaceChildren(
+      el('span', {sinif: 'alt-etiket'}, 'Öğrenci:'),
+      sekmeBtn('Tüm öğrenciler', sayiBul(g => g.havuz.startsWith('ozel-')), !secim.ozelOgrenci, () => {
+        secim.ozelOgrenci = ''; ciz();
+      }),
+      ...ozelHavuzlar.map(h => sekmeBtn(
+        h.ad.replace('Özel ders · ', ''),
+        sayiBul(g => g.havuz === h.id),
+        secim.ozelOgrenci === h.id,
+        () => { secim.ozelOgrenci = h.id; ciz(); }
+      ))
+    );
+  } else {
+    ozelSerit.hidden = true;
+    ozelSerit.replaceChildren();
+  }
+
+  const turler = Object.keys(TUR).filter(t => VERI.gruplar.some(g => g.tur === t));
+  const turKontrol = el('select', {
+    sinif: 'secim-kutu',
+    'aria-label': 'Materyal türü',
+    degis: e => { secim.tur = e.target.value; ciz(); }
+  },
+    el('option', {value: '', selected: !secim.tur}, 'Tüm türler'),
+    ...turler.map(t => el('option', {value: t, selected: secim.tur === t}, TUR[t]))
+  );
+
+  const siraSecim = el('select', {
+    sinif: 'secim-kutu',
+    'aria-label': 'Sıralama',
+    degis: e => { secim.sira = e.target.value; ciz(); }
+  },
+    el('option', {value: 'varsayilan', selected: secim.sira === 'varsayilan'}, 'Sıralama: Varsayılan'),
+    el('option', {value: 'yeni', selected: secim.sira === 'yeni'}, 'En yeni hafta'),
+    el('option', {value: 'sinif', selected: secim.sira === 'sinif'}, 'Sınıf sırası'),
+    el('option', {value: 'ad', selected: secim.sira === 'ad'}, 'Ada göre (A-Z)')
+  );
+
+  const secilen = sirala(VERI.gruplar.filter(uyar));
+  const hepsiAcik = secilen.length > 0 && secilen.every(g => acikPaketler.has(g.id));
+
+  $('aracSerit').replaceChildren(
+    el('div', {sinif: 'arac-grup'},
+      turKontrol,
+      dugme([ikon('board', 'ico-sm'), 'Tahtalı'], () => { secim.tahtali = !secim.tahtali; ciz(); }, {sinif: 'hap', 'aria-pressed': String(secim.tahtali)}),
+      dugme('Basılmamış', () => { secim.basilmamis = !secim.basilmamis; ciz(); }, {sinif: 'hap', 'aria-pressed': String(secim.basilmamis)}),
+      dugme('İşlenmemiş', () => { secim.islenmemis = !secim.islenmemis; ciz(); }, {sinif: 'hap', 'aria-pressed': String(secim.islenmemis)}),
+      siraSecim,
+      filtreAktifMi() ? dugme('Temizle', temizleFiltreler, {sinif: 'temizle-btn'}) : null
+    ),
+    el('div', {sinif: 'sag-ozet'},
+      el('span', {sinif: 'sayac', id: 'sayac'}, `${secilen.length} paket`),
+      secilen.length ? dugme(
+        hepsiAcik ? 'Tümünü kapat' : 'Tümünü aç',
+        () => {
+          if (hepsiAcik) secilen.forEach(g => acikPaketler.delete(g.id));
+          else secilen.forEach(g => acikPaketler.add(g.id));
+          ciz();
+        },
+        {sinif: 'btn'}
+      ) : null
+    )
+  );
+
+  if (!secilen.length) {
+    $('izgara').replaceChildren(el('div', {sinif: 'bos'},
+      el('strong', {}, 'Eşleşen paket bulunamadı'),
+      el('div', {}, 'Seçili süzgeçleri veya arama terimini değiştirip tekrar deneyin.')
+    ));
+    return;
+  }
+  $('izgara').replaceChildren(...secilen.map(kart));
+}
+
+/* ---------- Tema, Olaylar ve Başlatma ---------- */
+function temaUygula(t, kaydet = false) {
+  document.documentElement.dataset.theme = t;
+  const meta = $('temaRenk');
+  if (meta) meta.content = t === 'dark' ? '#0b1120' : '#f8fafc';
+  if (kaydet) {
+    try { localStorage.setItem('mk-tema', t); } catch {}
+  }
+  const btn = $('temaBtn');
+  if (btn) {
+    const koyu = t === 'dark';
+    btn.replaceChildren(ikon(koyu ? 'sun' : 'moon', 'ico-sm'), koyu ? 'Aydınlık' : 'Karanlık');
+    btn.setAttribute('aria-pressed', String(koyu));
+    btn.title = koyu ? 'Aydınlık temaya geç' : 'Karanlık temaya geç';
+  }
+}
+
+$('temaBtn').addEventListener('click', () => {
+  const mevcut = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  temaUygula(mevcut === 'dark' ? 'light' : 'dark', true);
+});
+temaUygula(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
+
+$('ara').addEventListener('input', e => { secim.ara = e.target.value; ciz(); });
+$('araTemizle').addEventListener('click', () => { secim.ara = ''; $('ara').value = ''; $('ara').focus(); ciz(); });
+
+function esitleModalAc() {
+  $('ayarModalIcerik').replaceChildren(esitlemePaneli(true));
+  $('ayarModal').classList.add('acik');
+}
+
+$('atlasBtn').addEventListener('click', () => {
+  ac('Ortaokul Matematik Program Atlası', [{
+    sekme: 'Program Atlası',
+    url: './program-atlasi.html',
+    dogrudan: true,
+    html: true,
+    pdf: false
+  }]);
+});
+
+$('esitleBtn').addEventListener('click', esitleModalAc);
+$('ayarModal').addEventListener('click', e => {
+  if (e.target === $('ayarModal') && !aktifEsitlemeUI) $('ayarModal').classList.remove('acik');
+});
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.fullscreenElement) {
+    if ($('ayarModal').classList.contains('acik')) {
+      if (!aktifEsitlemeUI) $('ayarModal').classList.remove('acik');
+    } else {
+      kapat();
+    }
+    return;
+  }
+  const etikette = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if ((e.key === '/' && !etikette) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault();
+    $('ara').focus();
+    $('ara').select();
+  }
+});
+
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  kurulumOlayi = e;
+  $('kurSerit').hidden = false;
+});
+addEventListener('appinstalled', () => {
+  kurulumOlayi = null;
+  $('kurSerit').hidden = true;
+  bildir('Matemito 101 telefona kuruldu.');
+});
+$('kurBtn').addEventListener('click', async () => {
+  if (!kurulumOlayi) return;
+  kurulumOlayi.prompt();
+  await kurulumOlayi.userChoice;
+  kurulumOlayi = null;
+  $('kurSerit').hidden = true;
+});
+$('kurKapat').addEventListener('click', () => { $('kurSerit').hidden = true; });
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', {scope: './'})
+    .then(r => r.update())
+    .catch(() => {});
+}
+
+function driveYukle(zorla = false) {
+  if (!ayar) { ciz(); return; }
+  if (!VERI) { ciz(); iskeletGoster(); }
+  apiCagir('envanter', {zorla})
+    .then(veri => {
+      if (calismaModu === 'yerel') return;
+      calismaModu = 'drive';
+      VERI = veri;
+      durum = veri.durum || {};
+      try { localStorage.setItem(ONBELLEK_ANAHTAR, JSON.stringify(veri)); } catch {}
+      ciz();
+    })
+    .catch(err => {
+      if (!VERI) {
+        calismaModu = 'yok';
+        ciz();
+        bildir('Drive bağlantısı kurulamadı: ' + err.message, true);
+      }
+    });
+}
+
+async function yerelDurumuYukle() {
+  ayar = ayarOku();
+  try {
+    const [kayitliEnvanter, kayitliDurum, kayitliBekleyen, sonTarih, ozet] = await Promise.all([
+      metaOku('envanter'),
+      metaOku('durum'),
+      metaOku('bekleyenDurum'),
+      metaOku('sonEsitleme'),
+      idbImzaHaritasi()
+    ]);
+    bekleyenDurum = kayitliBekleyen || {};
+    yerelOzet = {
+      dosyaSayisi: ozet.dosyaSayisi,
+      toplamBayt: ozet.toplamBayt,
+      sonEsitleme: sonTarih || ''
+    };
+    if (kayitliEnvanter && ozet.dosyaSayisi > 0) {
+      calismaModu = 'yerel';
+      VERI = kayitliEnvanter;
+      durum = kayitliDurum || kayitliEnvanter.durum || {};
+      ciz();
+      return;
+    }
+  } catch {}
+
+  // Telefon hafızasında henüz çevrimdışı arşiv yoksa isteğe bağlı Drive yedeğine bak
+  if (ayar) {
+    calismaModu = 'drive';
+    try {
+      const kayit = localStorage.getItem(ONBELLEK_ANAHTAR);
+      if (kayit) {
+        VERI = JSON.parse(kayit);
+        durum = VERI.durum || {};
+      }
+    } catch {}
+    ciz();
+    driveYukle(false);
+    return;
+  }
+
+  calismaModu = 'yok';
+  VERI = null;
+  ciz();
+}
+
+yerelDurumuYukle().then(() => {
+  // Köprü sayfasından (#alici=1) açıldıysa anında hazır sinyali gönder ve ilerleme ekranını aç
+  if (location.hash.includes('alici=1') && window.opener) {
+    esitleModalAc();
+    const kutu = $('ayarModalIcerik');
+    const ilerleme = kutu.querySelector('.ilerleme-kapsa');
+    const cubuk = kutu.querySelector('.cubuk-ic');
+    const yazi = kutu.querySelector('.ilerleme-yazi');
+    if (ilerleme && cubuk && yazi) {
+      ilerleme.hidden = false;
+      yazi.textContent = 'Bilgisayar köprüsünden veri akışı başlatılıyor…';
+      aktifEsitlemeUI = {
+        yazi: m => { yazi.textContent = m; },
+        ilerleme: (yuzde, m) => {
+          cubuk.style.width = Math.max(0, Math.min(100, yuzde)) + '%';
+          yazi.textContent = m;
+        },
+        bitir: hata => {
+          aktifEsitlemeUI = null;
+          if (hata) yazi.textContent = 'Hata: ' + hata;
+        }
+      };
+    }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    window.opener.postMessage({tip: 'm101-alici-hazir'}, '*');
+  }
+});
+</script>
+</body>
+</html>
