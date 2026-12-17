@@ -1,17 +1,17 @@
-importScripts('./defter.js?v=11');
-const CACHE_AD = 'mk-pwa-v11';
+importScripts('./defter.js?v=13');
+const CACHE_AD = 'mk-pwa-v13';
 const DB_AD = 'mk-yerel-havuz-v1';
 const DB_SURUM = 1;
 
 const KABUK = [
-  './index.html?v=11',
-  './masa.css?v=11',
-  './masa.js?v=11',
-  './defter.js?v=11',
-  './defter.css?v=11',
+  './index.html?v=13',
+  './masa.css?v=13', './olcme.js?v=13', './olcme.css?v=13', './optik.js?v=13',
+  './masa.js?v=13', './gunluk.css?v=13', './planlar.js?v=13', './kart.js?v=13', './gunluk.js?v=13',
+  './defter.js?v=13',
+  './defter.css?v=13',
   './program-atlasi.html',
   './ajanda.html',
-  './zevk.html?v=11',
+  './zevk.html?v=13',
   './manifest.webmanifest?v=4',
   './icon-192.png?v=4',
   './icon-512.png?v=4',
@@ -75,9 +75,9 @@ self.addEventListener('install', e => {
       .then(async c => {
         // Bütün sürüm hazır olmadan çalışan sürümü değiştirme.
         await c.addAll(KABUK.map(yol => new Request(yol, {cache: 'reload'})));
-        const ana = await (await c.match('./index.html?v=11')).text();
-        const defter = await (await c.match('./zevk.html?v=11')).text();
-        if (!ana.includes('./masa.js?v=11') || !defter.includes('./defter.css?v=11')) {
+        const ana = await (await c.match('./index.html?v=13')).text();
+        const defter = await (await c.match('./zevk.html?v=13')).text();
+        if (!ana.includes('./gunluk.js?v=13') || !ana.includes('./olcme.js?v=13') || !ana.includes('./masa.js?v=13') || !defter.includes('./defter.css?v=13')) {
           throw Error('Eksik yayın');
         }
       })
@@ -110,10 +110,10 @@ self.addEventListener('fetch', e => {
   // Eksik bir betik ya da stil yerine asla ana sayfa HTML'i döndürme.
   const yol = u.pathname.slice(new URL(self.registration.scope).pathname.length);
   let dosya = './' + yol + u.search;
-  if ((yol === '' || yol === 'index.html') && (!u.searchParams.has('v') || u.searchParams.get('v') === '11')) {
-    dosya = './index.html?v=11';
+  if ((yol === '' || yol === 'index.html') && (!u.searchParams.has('v') || u.searchParams.get('v') === '13')) {
+    dosya = './index.html?v=13';
   } else if (yol === 'zevk.html' && !u.search) {
-    dosya = './zevk.html?v=11';
+    dosya = './zevk.html?v=13';
   }
   if (!KABUK.includes(dosya)) return;
   e.respondWith(caches.open(CACHE_AD).then(async c =>

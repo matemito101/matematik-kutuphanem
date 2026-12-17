@@ -1,0 +1,57 @@
+#masa #ozetOlc{display:flex;text-align:left;width:100%;padding:15px 18px;gap:15px;background:var(--surface);border:1px solid var(--border);border-radius:19px;margin-bottom:18px;color:var(--text)}
+#ozetOlc span{flex:1;min-width:0}#ozetOlc small{display:block;color:var(--text-muted);font-weight:450;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ozetOlc strong{color:var(--accent-text);font-size:14px}
+#olcme{max-width:856px;color:var(--text);padding-bottom:130px;overflow-wrap:anywhere}
+#olcme :is(h1,h2,p){margin:0}
+#olcme h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;line-height:1.12;outline:0}
+#olcme h2{font-size:21px;letter-spacing:-.035em}
+#olcme p{font-size:14px;line-height:1.55;margin:9px 0}
+#olcme small,#olcme .local{display:block;color:var(--text-muted);font-size:13px;font-weight:500}
+#olcme button,#olcme .load{background:var(--surface);border:1px solid var(--border);font:600 14px system-ui;color:var(--accent-text);border-radius:13px;min-height:45px;padding:10px 15px;cursor:pointer}
+#olcme button:hover{border-color:var(--accent)}
+#olcme .main,#olcme [aria-pressed=true]{background:var(--ana);color:white;border-color:transparent}
+#olcme .danger{color:var(--danger)}
+#olcme .link{background:none;border:0;padding:0}
+.oTitle,.oHero,#olcme .testRow,.metrics,.oActions,.counts,.keypad{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oTitle{margin:24px 0 16px}.oTitle button{flex:none}
+.oHero{border-radius:24px;background:linear-gradient(115deg,#103f39,#10614e);color:#fff;padding:28px}
+#olcme .oHero small{color:#b4e5d1;letter-spacing:.12em;font-size:11px;font-weight:700}
+#olcme .oHero h2{font-size:clamp(23px,4vw,32px);margin-top:10px}
+#olcme .oHero button{background:#ffd178;color:#13352a;border:none;margin-top:10px}
+.oHero svg{width:30%;max-width:165px;flex:none}
+#olcme .panel,#olcme .testRow,#olcme aside{padding:20px;margin-bottom:14px;border:1px solid var(--border);border-radius:19px;background:var(--surface);color:var(--text)}
+#olcme .testRow{width:100%;text-align:left}
+.testRow b{display:block;margin:4px 0;font-size:17px;overflow-wrap:anywhere}
+.testRow strong{font-size:20px;color:var(--accent-text);white-space:nowrap}
+#olcme aside{background:var(--accent-soft);border-color:var(--accent-border)}
+#oForm label{display:block;font-size:14px;font-weight:650;margin:0 0 15px}
+#oForm input{display:block;width:100%;font:16px system-ui;padding:13px;margin-top:6px;border-radius:12px;background:var(--bg);border:1px solid var(--border);color:var(--text)}
+#oForm #oKey{font:700 18px monospace;letter-spacing:.16em;text-transform:uppercase}
+#olcme .load{display:inline-flex;align-items:center;position:relative;overflow:hidden}
+#olcme .load input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#olcme .load:focus-within{outline:2px solid var(--accent)}
+.metrics{margin:18px 0;justify-content:space-around;text-align:center;font-size:clamp(23px,4vw,34px);font-weight:750;font-variant-numeric:tabular-nums}
+.oActions{flex-wrap:wrap;justify-content:flex-start}
+#olcme summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:600}
+#olcme details+details{border-top:1px solid var(--border)}
+.barRow{display:inline-grid;width:calc(100% - 26px);grid-template-columns:30px 1fr 50px;align-items:center;gap:6px;text-align:right}
+.barRow b{text-align:left}.track{display:flex;background:var(--border);border-radius:6px;height:11px;overflow:hidden}
+.track i{background:#239570}.track em{background:#ea8e58}
+.counts span{font-size:13px;padding:7px 4px}.counts .right{border-radius:7px;background:var(--accent-soft);color:var(--accent-text);font-weight:bold}
+.answer{display:grid;grid-template-columns:24px repeat(5,1fr);align-items:center;margin:7px 0;gap:5px}
+#olcme .answer button,#olcme .keypad button{padding:4px;flex:1;min-width:0}
+.answer[data-val="?"] b{border-bottom:3px solid #e89a38}
+.keypad{margin-bottom:20px}
+#olcme .sticky{position:sticky;bottom:0;background:var(--surface);padding:10px 0}
+#preview canvas{width:100%;max-width:260px;display:block;margin:10px auto}
+#printForms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+#printForms canvas{width:100%}
+@media(max-width:1100px) and (min-width:901px){#tepe #menu button{padding:0 7px;font-size:13px}#tepe .genis{padding-inline:14px}}
+@media(max-width:900px){#olcme .sticky{bottom:calc(66px + env(safe-area-inset-bottom))}#tepe #menu button{font-size:10px;min-width:0}#tepe #menu #defterBtn{flex:1.25}}
+@media(max-width:520px){#olcme .panel,.oHero{padding:15px}#masa #ozetOlc{gap:10px;padding:12px}#ozetOlc svg{width:36px}.oHero svg{width:26%}#olcme .oActions button{padding-inline:10px}.oTitle{margin-top:16px}#olcme .counts{gap:2px}}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body:has(#printForms) :is(#tepe,.kur-serit,#olcme .oTitle,#olcme .local,#olcme .panel>p,#olcme .panel>button){display:none!important}
+ body:has(#printForms),body:has(#printForms) #olcme,body:has(#printForms) #olcme .panel{padding:0;margin:0;background:white;border:none}
+ #printForms{margin:0;grid-template-columns:90mm 90mm;gap:8mm}
+}

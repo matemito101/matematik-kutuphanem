@@ -7,6 +7,9 @@ function sakla(k,v){
 }
 const takvim=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
 const masaAc=(ana=true)=>{
+  $('gunluk').hidden=true;
+  $('olcme').hidden=true;
+  $('olcBtn').removeAttribute('aria-current');
   $('masa').hidden=!ana;
   $('kitapUst').hidden=$('anaIcerik').hidden=ana;
   for(const id of ['masaBtn','kitapBtn'])$(id).removeAttribute('aria-current');
@@ -178,7 +181,7 @@ window.masaYenile=()=>{
  $('rafBaslik').textContent=secili.length?'Sabitlediklerim':'Kütüphanem';
  $('raf').replaceChildren(...goster.map(g=>dugme([el('span',{},el('small',{},g.havuzAd),g.baslik),'↗'],()=>paketiAc(g))));
  if(!goster.length)$('raf').append(dugme([el('span',{},el('small',{},'Paketleri yıldızla, burada hızlıca aç.'),VERI?'Kütüphaneyi aç':'Bilgisayarımla eşitle'),'→'],VERI?()=>masaAc(false):esitleModalAc,{sinif:'bosRaf'}));
- ders();
+ ders();window.gunOzetYenile?.();
 };
 masaYenile();
 setInterval(()=>{$('tarih').textContent=takvim();ders()},60000);

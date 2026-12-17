@@ -1,8 +1,8 @@
 {
   "id": "/matematik-kutuphanem/app/",
-  "name": "Matemito 101 · Kütüphane",
+  "name": "Matemito 101 · Öğretmen Masası",
   "short_name": "Matemito 101",
-  "description": "Çevrimdışı telefon hafızalı kişisel matematik materyal kütüphanesi",
+  "description": "Günlük kazanımlar, sınıf defteri, ölçme ve matematik materyalleri",
   "start_url": "/matematik-kutuphanem/app/",
   "scope": "/matematik-kutuphanem/app/",
   "display": "standalone",
