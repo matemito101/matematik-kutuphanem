@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajanda · Matemito 101</title>
+<script>
+(()=>{try{const t=(window.parent!==window&&parent.document.documentElement.dataset.theme)||localStorage.getItem('mk-tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch{document.documentElement.dataset.theme='light'}})();
+</script>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--surface-subtle:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--text-muted:#64748b;--accent:#2563eb;--accent-soft:#eff6ff;--danger:#b91c1c;--ok:#15803d;--t:#2f6db5;--d:#c4661f;--a:#2e7d4f;--o:#7a4bb0}
+:root[data-theme="dark"]{--bg:#0b1120;--surface:#131c2e;--surface-subtle:#1e293b;--border:#243247;--text:#f1f5f9;--text-muted:#94a3b8;--accent:#60a5fa;--accent-soft:rgba(59,130,246,.16);--danger:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:10px 12px 40px}
+.ust{display:flex;align-items:center;gap:8px;margin:4px 0 10px}.ust h1{font-size:19px;margin:0;flex:1}
+.btn{font:600 14px system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer}
+.btn.vurgu{background:var(--accent);border-color:var(--accent);color:#fff}
+.serit{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.serit button{flex:none;font:600 14px system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:99px;padding:6px 12px}
+.serit button.sec{background:var(--accent);border-color:var(--accent);color:#fff}
+.serit button small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.kart{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.kart>.bas{display:flex;gap:10px;align-items:center;padding:12px;cursor:pointer}
+.saat{font-weight:700;min-width:58px}.saat small{display:block;font-weight:500;color:var(--text-muted);font-size:12.5px}
+.bilgi{flex:1;min-width:0}.bilgi b{display:block}.bilgi span{color:var(--text-muted);font-size:13.5px}
+.rozet{flex:none;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--surface-subtle);color:var(--text-muted)}
+.rozet.simdi{background:var(--accent);color:#fff}.rozet.bitti{background:var(--ok);color:#fff}
+.ic{border-top:1px solid var(--border);padding:12px}
+.simdiki{background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.dugmeler{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+ol.adim{list-style:none;padding:0;margin:0 0 10px}
+ol.adim li{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-left:6px solid var(--border);border-radius:10px;padding:8px 10px;margin:0 0 6px;cursor:pointer;user-select:none}
+ol.adim li.t{border-left-color:var(--t)}ol.adim li.d{border-left-color:var(--d)}ol.adim li.a{border-left-color:var(--a)}ol.adim li.o{border-left-color:var(--o)}
+ol.adim li .ad{flex:1}ol.adim li .dk{color:var(--text-muted);font-size:13px}
+ol.adim li.ok{border-color:var(--ok)}ol.adim li.ok .ad::before{content:"✓ ";color:var(--ok)}
+ol.adim li.x .ad{text-decoration:line-through;color:var(--text-muted)}
+ol.adim li.su{box-shadow:0 0 0 2px var(--accent) inset}
+h3{font-size:14.5px;margin:10px 0 6px;color:var(--text-muted)}
+textarea{width:100%;font:15px system-ui,sans-serif;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface-subtle);color:var(--text)}
+.bos{color:var(--text-muted);text-align:center;padding:24px 8px}
+table.hafta{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--surface);border-radius:12px;overflow:hidden}
+table.hafta th,table.hafta td{border:1px solid var(--border);padding:6px 4px;text-align:center}
+table.hafta td.on{background:var(--accent-soft)}
+.not{font-size:13px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ust"><button class="btn" id="geri" aria-label="Önceki hafta">‹</button><h1 id="baslik">Ajanda</h1><button class="btn" id="ileri" aria-label="Sonraki hafta">›</button></div>
+  <div class="serit" id="gunler" role="group" aria-label="Günler"></div>
+  <div class="serit" id="siniflar" role="group" aria-label="Sınıflar"></div>
+  <div id="liste"></div>
+  <h3>Haftanın tablosu</h3>
+  <div id="tablo"></div>
+  <p class="not" id="durum"></p>
+</div>
+<script>
+'use strict';
+const GUN_AD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+const GUN_SLUG = ['pazartesi', 'sali', 'carsamba', 'persembe', 'cuma'];
+const TUR = {'Tartış': 't', 'Dene': 'd', 'Aktar': 'a', 'Ödev': 'o'};
+const AJ = 'mk-ajanda-v1';
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'sinif') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } e.append(...c.flat().filter(x => x != null)); return e; };
+const dosyaUrl = (yol, ad) => `./yerel-dosya/${encodeURIComponent(yol)}/${encodeURIComponent(ad || 'dosya')}`;
+const dkStr = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const lsOku = (k, v) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || v; } catch { return v; } };
+const lsYaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let ENV = null, PROG = null, HAFTA = null, hafta = 0, gun = 1, sinifSec = 'hepsi', acik = null;
+const notlar = {};   // yol → not-ozet
+
+function dbAc() {
+  return new Promise((ok, no) => { const r = indexedDB.open('mk-yerel-havuz-v1'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+async function oku(db, depo, anahtar) {
+  if (!db.objectStoreNames.contains(depo)) return null;
+  return new Promise((ok, no) => { const r = db.transaction(depo, 'readonly').objectStore(depo).get(anahtar); r.onsuccess = () => ok(r.result || null); r.onerror = () => no(r.error); });
+}
+
+function haftaBul(tarih) {
+  const t = tarih.toISOString().slice(0, 10);
+  let en = null;
+  for (const [n, h] of Object.entries(HAFTA)) {
+    const p = new Date(h.pazartesi + 'T00:00'), pz = new Date(p); pz.setDate(p.getDate() + 6);
+    if (tarih >= p && tarih <= new Date(pz.getTime() + 864e5 - 1)) return +n;
+    if (h.pazartesi > t && (en === null || h.pazartesi < HAFTA[en].pazartesi)) en = n;
+  }
+  return en ? +en : +Object.keys(HAFTA).pop();
+}
+const gunTarihi = (n, g) => { const d = new Date(HAFTA[n].pazartesi + 'T00:00'); d.setDate(d.getDate() + g - 1); return d; };
+
+function grup(sinif, n) {
+  const h = PROG.siniflar[sinif].havuz;
+  return (ENV.gruplar || []).find(g => g.havuz === h && g.no === n) || null;
+}
+
+async function notYukle(db, yol) {
+  if (yol in notlar) return notlar[yol];
+  notlar[yol] = null;
+  try {
+    const k = await oku(db, 'dosyalar', yol);
+    if (k && k.blob) {
+      const m = (await k.blob.text()).match(/<script type="application\/json" id="not-ozet">([\s\S]*?)<\/script>/);
+      if (m) notlar[yol] = JSON.parse(m[1]);
+    }
+  } catch {}
+  return notlar[yol];
+}
+
+/* Bir sınıfın bir gündeki dersleri: not günleriyle bloklara ayrılır (aynı not günü art arda iki dersi kapsayabilir). */
+function bloklar(sinif, n, g) {
+  const dersler = PROG.dersler.filter(d => d.sinif === sinif && d.gun === g).sort((a, b) => dkStr(a.bas) - dkStr(b.bas));
+  if (!dersler.length) return [];
+  const gr = grup(sinif, n), notYol = gr && gr.notlar && gr.notlar[0];
+  const oz = notYol ? notlar[notYol.yol] : null;
+  const gunAnah = oz ? Object.keys(oz.gunler).filter(k => k === GUN_SLUG[g - 1] || k.startsWith(GUN_SLUG[g - 1] + '-')) : [];
+  const out = [];
+  if (gunAnah.length && gunAnah.length !== dersler.length) {
+    const pay = Math.ceil(dersler.length / gunAnah.length);
+    gunAnah.forEach((k, i) => { const ds = dersler.slice(i * pay, i === gunAnah.length - 1 ? undefined : (i + 1) * pay); if (ds.length) out.push({ dersler: ds, gunK: k }); });
+  } else {
+    dersler.forEach((d, i) => out.push({ dersler: [d], gunK: gunAnah[i] || null }));
+  }
+  return out.map((b, i) => ({ ...b, sinif, n, g, i, gr, notYol, oz, P: oz && oz.P, adimlar: b.gunK ? oz.gunler[b.gunK].adimlar : [], konu: b.gunK ? oz.konu : (gr ? gr.baslik : ''), kimlik: `${n}-${sinif}-${g}-${i}` }));
+}
+
+function isaretler(P) { return (lsOku('ogretmen-notu-' + P, {}).marks) || {}; }
+function isaretle(P, k) {
+  const L = lsOku('ogretmen-notu-' + P, {}); L.marks = L.marks || {}; L.logs = L.logs || {};
+  const v = L.marks[k] || ''; const y = v === '' ? 'ok' : v === 'ok' ? 'x' : '';
+  if (y) L.marks[k] = y; else delete L.marks[k];
+  lsYaz('ogretmen-notu-' + P, L);
+}
+
+function zaman(b) {
+  const gunT = gunTarihi(b.n, b.g), simdi = new Date();
+  const ayni = simdi.toDateString() === gunT.toDateString();
+  const dk = simdi.getHours() * 60 + simdi.getMinutes();
+  let gecen = 0, icinde = false;
+  for (const d of b.dersler) { const s = dkStr(d.bas), e = dkStr(d.bit); if (ayni) { gecen += Math.max(0, Math.min(dk, e) - s); if (dk >= s && dk < e) icinde = true; } }
+  const bitti = simdi > new Date(gunT.getTime() + dkStr(b.dersler.at(-1).bit) * 6e4);
+  return { gecen, icinde, bitti, toplam: b.dersler.length * 40 };
+}
+
+function durumu(b) {
+  const aj = lsOku(AJ, {});
+  const islendi = !!(aj.islendi || {})[b.kimlik];
+  if (!b.adimlar.length) return { metin: islendi ? 'Bitti' : (zaman(b).icinde ? 'Şimdi · ' + zaman(b).gecen + '. dakika' : ''), sinif: islendi ? 'bitti' : zaman(b).icinde ? 'simdi' : '', yapilan: 0, toplam: 0 };
+  const m = isaretler(b.P); const yap = b.adimlar.filter(a => m[a.k]).length; const z = zaman(b);
+  if (yap === b.adimlar.length || islendi) return { metin: 'Bitti', sinif: 'bitti', yapilan: yap, toplam: b.adimlar.length };
+  if (z.icinde) return { metin: 'Şimdi · ' + z.gecen + '. dakika', sinif: 'simdi', yapilan: yap, toplam: b.adimlar.length };
+  return { metin: `${yap}/${b.adimlar.length}`, sinif: '', yapilan: yap, toplam: b.adimlar.length };
+}
+
+function sinifAdi(s) { const x = PROG.siniflar[s]; return `${x.ad} · ${x.okul}`; }
+
+function kartIci(b) {
+  const z = zaman(b), m = b.P ? isaretler(b.P) : {};
+  const ic = el('div', { sinif: 'ic' });
+  if (b.adimlar.length) {
+    let t = 0, su = null;
+    for (const a of b.adimlar) { if (z.gecen >= t && z.gecen < t + a.dk) su = { a, kalan: t + a.dk - z.gecen }; t += a.dk; }
+    if (z.icinde && su) ic.append(el('div', { sinif: 'simdiki' }, el('b', {}, 'Şu an: ' + su.a.ad), ` · bu adımın bitmesine ${su.kalan} dakika`));
+    // önceki günlerden işaretlenmeden kalan adımlar
+    const dev = [];
+    for (let g = 1; g < b.g; g++) for (const ob of bloklar(b.sinif, b.n, g)) if (ob.adimlar.length && ob.P === b.P) {
+      const om = isaretler(ob.P); for (const a of ob.adimlar) if (!om[a.k]) dev.push({ g, a });
+    }
+    if (dev.length) {
+      ic.append(el('h3', {}, 'Devreden adımlar'));
+      ic.append(el('ol', { sinif: 'adim' }, dev.map(({ g, a }) => el('li', { sinif: TUR[a.tur] || '', onclick: () => { isaretle(b.P, a.k); ciz(); } },
+        el('span', { sinif: 'ad' }, `${GUN_AD[g - 1]}: ${a.ad}`), el('span', { sinif: 'dk' }, a.dk + ' dakika')))));
+    }
+  }
+  const dug = el('div', { sinif: 'dugmeler' });
+  const gr = b.gr;
+  if (gr && gr.tahta && gr.tahta[0]) dug.append(el('button', { sinif: 'btn vurgu', onclick: () => window.open(dosyaUrl(gr.tahta[0].yol, gr.tahta[0].dosyaAd), '_blank') }, 'Tahtayı aç'));
+  if (b.notYol) dug.append(el('button', { sinif: 'btn', onclick: () => window.open(dosyaUrl(b.notYol.yol, b.notYol.dosyaAd) + (b.gunK ? '#' + b.gunK : ''), '_blank') }, 'Öğretmen notu'));
+  const foy = gr && (gr.materyaller || []).flatMap(x => x.ogrenci || []).find(x => x.pdf);
+  if (foy) dug.append(el('button', { sinif: 'btn', onclick: () => window.open(dosyaUrl(foy.yol, foy.dosyaAd), '_blank') }, 'Föy'));
+  if (dug.childNodes.length) ic.append(dug);
+  if (b.adimlar.length) {
+    let t = 0;
+    ic.append(el('h3', {}, 'Adımlar · bir dokunuş yapıldı, iki atlandı, üç temizler'));
+    ic.append(el('ol', { sinif: 'adim' }, b.adimlar.map(a => { const bas = t; t += a.dk; const v = m[a.k] || '';
+      return el('li', { sinif: `${TUR[a.tur] || ''} ${v} ${z.icinde && z.gecen >= bas && z.gecen < t ? 'su' : ''}`, onclick: () => { isaretle(b.P, a.k); ciz(); } },
+        el('span', { sinif: 'ad' }, a.ad + (a.baslik ? ' · ' + a.baslik : '')), el('span', { sinif: 'dk' }, a.dk + ' dakika')); })));
+  } else {
+    const aj = lsOku(AJ, {}); const isl = !!(aj.islendi || {})[b.kimlik];
+    ic.append(el('button', { sinif: 'btn' + (isl ? ' vurgu' : ''), onclick: () => { const A = lsOku(AJ, {}); A.islendi = A.islendi || {}; if (A.islendi[b.kimlik]) delete A.islendi[b.kimlik]; else A.islendi[b.kimlik] = new Date().toISOString(); lsYaz(AJ, A); ciz(); } }, isl ? '✓ Ders işlendi' : 'Ders işlendi'));
+  }
+  ic.append(el('h3', {}, 'Ders notu'));
+  const ta = el('textarea', { rows: '3', 'aria-label': 'Ders notu' }); ta.value = ((lsOku(AJ, {}).notlar) || {})[b.kimlik] || '';
+  ta.addEventListener('input', () => { const A = lsOku(AJ, {}); A.notlar = A.notlar || {}; A.notlar[b.kimlik] = ta.value; lsYaz(AJ, A); });
+  ic.append(ta);
+  return ic;
+}
+
+function ciz() {
+  const hb = HAFTA[hafta];
+  $('baslik').textContent = `Ajanda · ${hafta}. hafta (${hb.etiket.replace(/^(\d+)-\d+ (\S+)$/, (x, a, ay) => a + '–' + (+a + 4) + ' ' + ay)})`;
+  const bugun = new Date();
+  $('gunler').replaceChildren(...GUN_AD.map((a, i) => { const t = gunTarihi(hafta, i + 1);
+    return el('button', { sinif: i + 1 === gun ? 'sec' : '', onclick: () => { gun = i + 1; acik = null; ciz(); } }, a + (t.toDateString() === bugun.toDateString() ? ' · bugün' : ''), el('small', {}, t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }))); }));
+  const sns = Object.keys(PROG.siniflar);
+  $('siniflar').replaceChildren(el('button', { sinif: sinifSec === 'hepsi' ? 'sec' : '', onclick: () => { sinifSec = 'hepsi'; ciz(); } }, 'Bütün sınıflar'),
+    ...sns.map(s => el('button', { sinif: sinifSec === s ? 'sec' : '', onclick: () => { sinifSec = s; ciz(); } }, sinifAdi(s))));
+  const bl = sns.filter(s => sinifSec === 'hepsi' || s === sinifSec).flatMap(s => bloklar(s, hafta, gun)).sort((a, b) => dkStr(a.dersler[0].bas) - dkStr(b.dersler[0].bas));
+  $('liste').replaceChildren(...(bl.length ? bl.map(b => { const d = durumu(b);
+    const k = el('div', { sinif: 'kart' }, el('div', { sinif: 'bas', onclick: () => { acik = acik === b.kimlik ? null : b.kimlik; ciz(); } },
+      el('div', { sinif: 'saat' }, b.dersler[0].bas, el('small', {}, b.dersler.at(-1).bit + (b.dersler.length > 1 ? ` · ${b.dersler.length} ders` : ''))),
+      el('div', { sinif: 'bilgi' }, el('b', {}, sinifAdi(b.sinif)), el('span', {}, b.konu || 'Bu hafta için not yok')),
+      d.metin ? el('span', { sinif: 'rozet ' + d.sinif }, d.metin) : null));
+    if (acik === b.kimlik) k.append(kartIci(b)); return k; }) : [el('p', { sinif: 'bos' }, 'Bu gün ders yok.')]));
+  // sınıf × gün tablosu
+  const tb = el('table', { sinif: 'hafta' }, el('tr', {}, el('th', {}, 'Sınıf'), GUN_AD.map(a => el('th', {}, a))),
+    sns.map(s => el('tr', {}, el('th', {}, sinifAdi(s)), GUN_AD.map((a, i) => { const b = bloklar(s, hafta, i + 1);
+      if (!b.length) return el('td', {}, '—');
+      const top = b.reduce((x, y) => { const d = durumu(y); return [x[0] + d.yapilan, x[1] + d.toplam, x[2] && d.sinif === 'bitti']; }, [0, 0, true]);
+      return el('td', { sinif: i + 1 === gun ? 'on' : '' }, top[2] ? '✓' : top[1] ? `${top[0]}/${top[1]}` : b.reduce((x, y) => x + y.dersler.length, 0) + ' ders'); }))));
+  $('tablo').replaceChildren(tb);
+}
+
+(async () => {
+  try {
+    const db = await dbAc();
+    ENV = await oku(db, 'meta', 'envanter');
+    PROG = ENV && ENV.ajanda && ENV.ajanda.program; HAFTA = ENV && ENV.ajanda && ENV.ajanda.haftalar;
+    if (!PROG || !HAFTA) { $('liste').replaceChildren(el('p', { sinif: 'bos' }, 'Ders programı telefonda yok. Bilgisayarda Telefon-Esitle.cmd dosyasını açıp telefonla eşitleyin; olağan eşitleme ders programını gizlilik gereği göndermez.')); return; }
+    const yollar = Object.keys(PROG.siniflar).flatMap(s => (ENV.gruplar || []).filter(g => g.havuz === PROG.siniflar[s].havuz).flatMap(g => g.notlar || []).map(x => x.yol));
+    await Promise.all([...new Set(yollar)].map(y => notYukle(db, y)));
+    db.close();
+    const bugun = new Date(); hafta = haftaBul(bugun);
+    if ([0, 6].includes(bugun.getDay()) && HAFTA[hafta + 1] && gunTarihi(hafta, 1) <= bugun) hafta++;   // hafta sonu: gelecek haftanın ajandası
+    const g = new Date().getDay(); gun = g >= 1 && g <= 5 && gunTarihi(hafta, 1) <= new Date() ? g : 1;
+    $('geri').onclick = () => { if (HAFTA[hafta - 1]) { hafta--; acik = null; ciz(); } };
+    $('ileri').onclick = () => { if (HAFTA[hafta + 1]) { hafta++; acik = null; ciz(); } };
+    window.addEventListener('storage', ciz);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) ciz(); });
+    setInterval(ciz, 60000);
+    ciz();
+    $('durum').textContent = 'Adım işaretleri öğretmen notuyla ortaktır; ders notları ve “işlendi” kayıtları yalnız bu telefonda durur.';
+  } catch (e) {
+    $('liste').replaceChildren(el('p', { sinif: 'bos' }, 'Telefon hafızası okunamadı: ' + e));
+  }
+})();
+</script>
+</body>
+</html>

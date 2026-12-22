@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matemito 101 · Editör Defteri</title>
+<script>if(window.parent!==window)document.documentElement.classList.add('gomulu')</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mk-tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="./defter.css?v=15">
+<script src="./defter.js?v=15"></script>
+<body>
+<div id="mobil">
+<header><b>Matemito 101</b><button id="sayac">Yerel defter</button></header>
+<div id="akis">
+<section id="cekim">
+<small>✦ &nbsp; EDİTÖR DEFTERİ</small>
+<h1>Bir soru ekle</h1>
+<div class="eylemler">
+<button id="kamera"><svg viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotoğraf çek</button>
+<button id="galeri">Galeriden seç</button></div>
+</section>
+<section id="form" hidden>
+<div class="row"><h2 style="margin:0">Yeni soru</h2><button id="silTaslak">Vazgeç</button></div>
+<p><img id="taslakResim" alt="Kaydedilecek soru"></p>
+<label>İlk izlenim<select id="begeni"><option>Vay</option><option>Ortalama</option><option>Bayat</option><option>Karar veremedim</option></select></label>
+<div class="row"><label>Sınıf<select id="sinif"><option value="">Seçmeden geç</option><option>5. sınıf</option><option>6. sınıf</option><option>7. sınıf</option><option>8. sınıf</option><option>Diğer</option></select></label>
+<label>Konu<input id="konu" maxlength="100" placeholder="Örn. Kesirler"></label></div>
+<label>Kaynak<input id="kaynak" maxlength="300" placeholder="Kitap, sayfa veya soru no."></label>
+<label>Neyi sevdin?<textarea id="yorum" maxlength="1200" placeholder="Örn. Beyaz alanı görünce çözüm kısaldı."></textarea></label>
+<small>Notlar isteğe bağlı. Fotoğrafta öğrenci adı olmasın.</small>
+<button class="main" id="sakla">Defterime kaydet</button>
+</section>
+<div id="koleksiyon"><div class="row"><h2 style="margin:0">Sorularım</h2><small id="toplam"></small></div>
+<p><input id="ara" type="search" placeholder="Konu, kaynak veya not ara" aria-label="Soru ara"></p>
+<div class="filtre"><button id="hepsi" aria-pressed="true">Tümü</button><button id="eksik">İncelenecek</button><button id="vay">Vay</button></div>
+<div id="fotolar"></div><button id="fazla" hidden>Daha fazla göster</button></div>
+</div>
+<section id="ev" hidden><h2>Matematik v2</h2><p id="bagDurum"></p>
+<button id="simdi" class="main">Şimdi eşitle</button>
+<p>Bilgisayarda matematik-v2 içindeki Zevk-Baslat.cmd dosyasını aç. Adresi ve kodu aşağıya gir. İlk eşleştirmeden sonra Matemito 101 açıkken aynı yerel ağda otomatik eşitleme denenir.</p>
+<label>Bilgisayarın yerel adresi<input id="adres" placeholder="192.168.1.20" maxlength="15"></label>
+<label>Eşleştirme kodu<input id="gizli" type="password" maxlength="22" autocomplete="off" autocapitalize="none"></label>
+<button id="bagla">Bu bilgisayarı eşleştir</button>
+<p>Fotoğraf, ilk not ve editör kararları şifreli gönderilir. Kopyalar bu cihazda kalır. Yerel ağ izni gerekiyorsa izin ver. Otomatik aktarım engellenirse Şimdi eşitle ile ayrı pencereyi aç.</p></section>
+<input type="file" accept="image/*" id="dosyaSec" hidden><nav id="sekme"><button data-sayfa="akis" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="16" cy="9" r="1"/></svg>Sorularım</button>
+<button data-sayfa="editor"><svg viewBox="0 0 24 24"><path d="M4 4h13v16H4zM8 4v16m3-11h3m-3 4h3"/></svg>Kararlarım</button>
+<button data-sayfa="ev"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11H3zM8 14q4-4 8 0m-6 3q2-2 4 0"/></svg>Eşitleme</button></nav>
+<div id="bildirim" hidden role="status"></div>
+<dialog id="buyut"><div class="row"><button id="kapat">Kapat</button><button id="sil" class="tehlike">Fotoğrafı sil</button><button id="incele" class="main">İncele</button></div><img alt="Soru fotoğrafı" id="tam"><p id="tamNot"></p></dialog>
+</div>
+<dialog id="silOnay"><h2>Fotoğraf silinsin mi?</h2><p id="silBilgi"></p><div class="row"><button id="vazgec">Vazgeç</button><button id="onay" class="tehlike">Fotoğrafı sil</button></div></dialog>
+<div id="editor" hidden>
+<div class="row"><h2>Kararlarım</h2><button id="yeni">Yeni inceleme</button></div><div id="gecmis"></div><button id="indir">Kararları indir · JSON</button>
+<div id="incelemeForm" hidden><h1>Bu soruyu anlatır mıydım?</h1>
+<p>Soruyu çözdükten sonra ilk kararını ver. Gerekçeyi ve sete alma kararını ayrı kaydet.</p>
+<section><div class="row"><label>Ürün kodu<input id="urun" placeholder="Örn. Kesirler-2"></label><label>Madde kodu<input id="kod" placeholder="Örn. Q07"></label><label>İnceleme süresi (dk)<input id="dk" type="number" min="0" step="any" placeholder="İsteğe bağlı"></label></div>
+<h2 style="margin-top:24px">İlk izlenim</h2><nav id="oy"><button>Vay</button><button>Ortalama</button><button>Bayat</button><button>Karar veremedim</button></nav>
+<div id="tani" hidden>
+<p>Bu sayı, şekil ya da cümle değişse güzel bulduğum şeyden ne kaybolurdu?</p>
+<label>Kilit ilişki, ilk doğal yol ve keşif engeli<textarea id="fikir" placeholder="Öğrenci hangi ilişkiyi fark edebilir?"></textarea></label>
+<div class="row"><label>Tanıdıklık<select id="tanidik"><option>Belirsiz</option><option>Tanıdık</option><option>Yeni</option></select></label>
+<label>Alan incelemesi<select id="alan"><option>Bekliyor</option><option>Uygun</option><option>Kapsam dışı</option><option>Düzeltme</option></select></label>
+<label>Set kararı<select id="secim"><option>Beklet</option><option>Özgün kabul</option><option>Tekrar</option><option>Çıkar</option></select></label></div>
+<label>Öğrenci gözlemi · ad yazmayın<textarea id="gozlem" placeholder="Kaç öğrenci fark etti? Hangi ipucuyla? Yeni soruya aktarabildi mi?"></textarea></label>
+<button class="main" id="kaydet">Kararı kaydet</button></div>
+<p id="not" role="status"></p></section>
+<section><h2>Ürün özeti</h2><div id="ozet"></div><p id="sayim"></p><ol id="liste"></ol></section>
+<details><summary>Kararlar nasıl sayılıyor?</summary><p>Kararsız oylar ayrı tutulur. Kapsam dışı bir soru “Vay” alabilir. Özgün kabul için alan incelemesi uygun olmalıdır. Kararlar bağlı v2 alıcısına otomatik gönderilir. İstersen ayrıca JSON yedeğini indir.</p></details>
+</div></div>
+<script>
+const el=id=>document.getElementById(id),get=id=>el(id).value.trim(),key='matematik-editör-1'
+let data=[],oy='',fotoId=''
+try{data=JSON.parse(localStorage.getItem(key)||'[]');if(data.length)el('urun').value=data.at(-1).urun}catch{el('not').textContent='Yerel bellek kullanılamıyor. Kayıtlarınızı indirin.'}
+const dugmeler=[...el('oy').children]
+function sec(v){oy=v;dugmeler.forEach(b=>b.setAttribute('aria-pressed',b.textContent===v));el('tani').hidden=!v}
+dugmeler.forEach(b=>b.onclick=()=>sec(b.textContent))
+function goster(){
+const a=data.filter(x=>x.urun===get('urun')),o=el('ozet'),l=el('liste')
+o.replaceChildren();l.replaceChildren()
+for(const [ad,n] of [...dugmeler.map(b=>[b.textContent,a.filter(x=>x.oy===b.textContent).length]),['Kapsam dışı',a.filter(x=>x.alan==='Kapsam dışı').length],['Özgün kabul',a.filter(x=>x.secim==='Özgün kabul').length]]){
+const d=document.createElement('div'),v=document.createElement('b');v.textContent=n;d.append(v,ad);o.append(d)}
+const t=a.filter(x=>x.dk!==null)
+el('sayim').textContent=a.length+' karar · '+t.reduce((n,x)=>n+x.dk,0).toFixed(1)+' dk ('+t.length+' süre kaydı)'
+for(const x of a){const li=document.createElement('li');li.textContent=[x.kod,x.oy,x.alan,x.secim].join(' · ');l.append(li)}
+}
+el('urun').oninput=goster
+el('kaydet').onclick=()=>{
+const x={oy,tarih:new Date().toISOString(),dk:get('dk')?Number(get('dk')):null}
+for(const id of ['urun','kod','alan','secim','tanidik','fikir','gozlem'])x[id]=get(id)
+const msg=el('not')
+if(!x.urun||!x.kod||!oy||x.dk<0||!el('dk').validity.valid){msg.textContent='Ürün, kod ve süreyi kontrol edin.';return}
+if(x.alan!=='Uygun'&&x.secim==='Özgün kabul'){msg.textContent='Özgün kabul için alan incelemesi uygun olmalı.';return}
+if(fotoId)x.fotoId=fotoId
+try{data=DefterDepo.kararlar()}catch{msg.textContent='Önceki kararlar okunamadı.';return}
+if(data.some(y=>y.urun===x.urun&&y.kod===x.kod)){msg.textContent='Bu madde kayıtlı. Yeni sürüme ayrı kod verin.';return}
+data.push(x);msg.textContent=x.kod+' kaydedildi.'
+try{localStorage.setItem(key,JSON.stringify(data))}catch{data.pop();msg.textContent='Kayıt başarısız. Cihazın boş alanını kontrol et.';return}
+fotoId='';el('incelemeResmi')?.remove();DefterDepo.degisti();bildir('Karar kaydedildi.')
+for(const id of ['kod','dk','fikir','gozlem'])el(id).value=''
+for(const id of ['alan','secim','tanidik'])el(id).selectedIndex=0
+sec('');goster();el('incelemeForm').hidden=true;window.scrollTo(0,0)
+}
+el('indir').onclick=()=>{if(window.Defter&&!window.Defter.tarayici){Defter.indir(JSON.stringify(data,null,2));return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='editor-kararlari.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+goster()
+</script>
+<script>
+const depo=DefterDepo
+let taslak=null,secili=null,durum,limit=12,filtre=location.hash==='#bekleyen'?'eksik':'hepsi',sure
+const foto=new Map()
+function bildir(s){
+ el('bildirim').textContent=s;el('bildirim').hidden=false
+ clearTimeout(sure);sure=setTimeout(()=>el('bildirim').hidden=true,3600)
+}
+function gec(ad){
+ for(const b of document.querySelectorAll('#sekme button')){
+  el(b.dataset.sayfa).hidden=b.dataset.sayfa!==ad
+  b.setAttribute('aria-pressed',String(b.dataset.sayfa===ad))
+ }
+ window.scrollTo(0,0)
+}
+for(const b of document.querySelectorAll('#sekme button'))b.onclick=()=>gec(b.dataset.sayfa)
+el('sayac').onclick=()=>gec('ev')
+gec(location.hash==='#baglanti'?'ev':location.hash==='#kararlar'?'editor':'akis')
+const ozet=x=>[x.meta.sinif,x.meta.konu,x.meta.kaynak].filter(Boolean).join(' · ')||'Soru fotoğrafı'
+const durumMetni=x=>x.bekliyor?'Aktarım bekliyor':'Bilgisayara kaydedildi'
+function kartlar(){
+ if(!durum)return
+ const q=get('ara').toLocaleLowerCase('tr-TR'),kutu=el('fotolar')
+ const a=durum.fotolar.filter(x=>(filtre==='hepsi'||(filtre==='vay'?x.meta.oy==='Vay':!depo.incelendi(x.id,data)))&&
+  [ozet(x),x.meta.fikir,x.meta.oy].join(' ').toLocaleLowerCase('tr-TR').includes(q))
+ kutu.replaceChildren();el('toplam').textContent=a.length+' soru'
+ if(!a.length)kutu.textContent=q?'Eşleşen soru bulunamadı.':filtre==='eksik'?'İnceleme bekleyen soru yok.':filtre==='vay'?'Bu grupta soru yok.':'İlk fotoğrafını çek veya galeriden seç.'
+ for(const x of a.slice(0,limit)){
+  const b=document.createElement('button'),img=new Image(),ad=document.createElement('span'),alt=document.createElement('small')
+  if(!foto.has(x.id))foto.set(x.id,URL.createObjectURL(x.blob))
+  img.src=foto.get(x.id);img.alt='';ad.textContent=ozet(x)
+  alt.textContent=[x.meta.oy,depo.incelendi(x.id,data)?'İncelendi':'İncelenecek',x.bekliyor?'Bekliyor':'✓ v2'].join(' · ')
+  ad.append(alt);b.append(img,ad);kutu.append(b)
+  b.onclick=()=>{
+   secili=x;el('tam').src=foto.get(x.id);el('tam').style.width='100%'
+   el('tamNot').textContent=[ozet(x),x.meta.oy,x.meta.fikir,new Date(x.meta.tarih).toLocaleDateString('tr-TR'),durumMetni(x)].filter(Boolean).join(' — ')
+   el('buyut').showModal()
+  }
+ }
+ el('fazla').hidden=a.length<=limit
+}
+for(const b of document.querySelectorAll('.filtre button')){
+ b.setAttribute('aria-pressed',String(filtre===b.id))
+ b.onclick=()=>{filtre=b.id;limit=12;for(const f of document.querySelectorAll('.filtre button'))f.setAttribute('aria-pressed',String(f===b));kartlar()}
+}
+el('fazla').onclick=()=>{limit+=12;kartlar()};el('ara').oninput=()=>{limit=12;kartlar()}
+el('tam').onclick=()=>{el('tam').style.width=el('tam').style.width==='200%'?'100%':'200%'}
+el('kapat').onclick=()=>el('buyut').close()
+function incele(x){
+ fotoId=x?.id||''
+ el('buyut').close();gec('editor');el('incelemeForm').hidden=false
+ el('incelemeResmi')?.remove()
+ for(const id of ['alan','secim','tanidik'])el(id).selectedIndex=0
+ el('dk').value=el('gozlem').value=el('not').textContent=''
+ el('urun').value=x?(x.meta.kaynak||'Fotoğraf defteri'):''
+ el('kod').value=fotoId.slice(0,12);el('fikir').value=x?.meta.fikir||'';sec(x?.meta.oy||'');goster()
+ if(x){
+  const img=new Image();img.id='incelemeResmi';img.alt='İncelenen soru';img.src=foto.get(x.id)
+  el('editor').querySelector('section').prepend(img)
+ }
+ el('incelemeForm').scrollIntoView()
+}
+el('incele').onclick=()=>incele(secili)
+el('yeni').onclick=()=>incele(null)
+function guncelle(d){
+ durum=d;data=d.kararlar
+ const ids=new Set(d.fotolar.map(x=>x.id))
+ for(const [id,url] of foto)if(!ids.has(id)){URL.revokeObjectURL(url);foto.delete(id)}
+ d.fotolar.sort((a,b)=>b.meta.tarih.localeCompare(a.meta.tarih))
+ el('sayac').textContent=d.ozet
+ el('bagDurum').textContent=(d.ip?'Adres '+d.ip+' · ':'Henüz eşleşmedi. ')+
+  d.isler.filter(x=>x.tur==='foto').length+' fotoğraf, '+d.isler.filter(x=>x.tur==='karar').length+' karar bekliyor. '+d.hata
+ el('simdi').disabled=!d.ip||!d.isler.length||d.mesgul
+ if(!get('adres'))el('adres').value=d.ip
+ const acik=new Set(Array.from(el('gecmis').querySelectorAll('details[open]'),x=>x.dataset.id))
+ el('gecmis').replaceChildren()
+ if(!data.length)el('gecmis').textContent='Bir soruyu açıp İncele’ye dokun veya yeni bir inceleme başlat.'
+ for(const x of [...data].reverse()){
+  const detay=document.createElement('details'),bas=document.createElement('summary'),p=document.createElement('p')
+  detay.dataset.id=JSON.stringify([x.urun,x.kod]);detay.open=acik.has(detay.dataset.id)
+  bas.textContent=x.urun+' · '+x.kod+' · '+x.oy
+  p.textContent=[x.alan,x.secim,x.tanidik,x.fikir,x.gozlem,new Date(x.tarih).toLocaleDateString('tr-TR')].filter(Boolean).join(' · ')
+  detay.append(bas,p);el('gecmis').append(detay)
+ }
+ kartlar()
+}
+const birak=depo.dinle(guncelle)
+addEventListener('pagehide',()=>{birak();for(const url of foto.values())URL.revokeObjectURL(url)})
+el('bagla').onclick=async()=>{
+ if(!await depo.bagla(get('adres'),get('gizli')))return bildir('Adresi ve 22 karakterli kodu kontrol et.')
+ el('gizli').value='';bildir('Ev bilgileri kaydedildi.')
+}
+el('simdi').onclick=()=>depo.aktar(true)
+function taslakSil(){
+ if(taslak)URL.revokeObjectURL(el('taslakResim').src)
+ taslak=null;el('taslakResim').removeAttribute('src');el('form').hidden=true
+ el('cekim').hidden=el('koleksiyon').hidden=false
+ for(const k of ['yorum','konu','kaynak'])el(k).value=''
+ el('sinif').selectedIndex=el('begeni').selectedIndex=0
+}
+el('silTaslak').onclick=taslakSil
+const secici=el('dosyaSec')
+function cek(kamera){
+ secici.value='';if(kamera)secici.setAttribute('capture','environment');else secici.removeAttribute('capture');secici.click()
+}
+el('kamera').onclick=()=>cek(true);el('galeri').onclick=()=>cek(false)
+ secici.onchange=async()=>{
+  const file=secici.files[0];if(!file)return
+  try{
+   const resim=await createImageBitmap(file),c=document.createElement('canvas'),oran=Math.min(1,2560/Math.max(resim.width,resim.height))
+   c.width=Math.round(resim.width*oran);c.height=Math.round(resim.height*oran)
+   c.getContext('2d').drawImage(resim,0,0,c.width,c.height);resim.close()
+   taslak=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))
+   if(!taslak||taslak.size>11000000)throw Error()
+   el('taslakResim').src=URL.createObjectURL(taslak)
+   el('form').hidden=false;el('cekim').hidden=el('koleksiyon').hidden=true;gec('akis')
+  }catch{taslak=null;bildir('Fotoğraf okunamadı. Başka bir görüntü seç.')}
+ }
+
+el('sakla').onclick=async()=>{
+ el('sakla').disabled=true
+ try{
+  const id=await depo.hash(await taslak.arrayBuffer())
+  const meta={oy:get('begeni'),fikir:get('yorum'),sinif:get('sinif'),konu:get('konu'),kaynak:get('kaynak'),tarih:new Date().toISOString()}
+  await depo.islem('foto',s=>s.add({id,meta,blob:taslak,bekliyor:true},id))
+  taslakSil();el('ara').value='';el('hepsi').click();depo.degisti()
+  window.scrollTo(0,0);bildir('Soru deftere kaydedildi.')
+ }catch(e){bildir(e.name==='ConstraintError'?'Bu fotoğraf zaten defterinde.':'Kaydedilemedi. Cihazın boş alanını kontrol et.')}
+ finally{el('sakla').disabled=false}
+}
+el('sil').onclick=()=>{
+ secili=durum.fotolar.find(x=>x.id===secili.id)||secili
+ el('silBilgi').textContent='Bu cihazdaki fotoğraf ve ilk notu kaldırılacak. Editör kararları ve varsa bilgisayardaki kopya korunacak.'+
+  (secili.bekliyor?' Bu fotoğraf için henüz aktarım onayı yok.':'')
+ el('silOnay').showModal();el('vazgec').focus()
+}
+el('vazgec').onclick=()=>el('silOnay').close()
+el('onay').onclick=async()=>{
+ const id=secili.id
+ try{
+  await depo.islem('foto',s=>s.delete(id))
+  if(fotoId===id){el('incelemeResmi')?.remove();fotoId=''}
+  el('tam').removeAttribute('src');secili=null
+  el('silOnay').close();el('buyut').close();depo.degisti();bildir('Fotoğraf bu cihazdan silindi.')
+ }catch{el('silBilgi').textContent='Silinemedi. Yeniden dene.'}
+}
+</script></body></html>
